@@ -1,6 +1,6 @@
 # 07 开发任务与里程碑
 
-状态：全部待实施。每个里程碑完成后更新 `docs/IMPLEMENTATION_STATUS.md`，记录 commit、真实测试、未通过原因。任务编号便于 Codex 单独执行。
+状态（2026-11-29）：M0 的上游审阅、环境诊断和最小工程基础已交付；GPU 环境部署与权重访问条件尚未满足，M1 真实推理未开始。详细证据与测试见 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)。每个里程碑完成后更新该文件，记录 commit、真实测试、未通过原因。任务编号便于 Codex 单独执行。
 
 | 里程碑 | 任务 | 交付与完成条件 |
 |---|---|---|

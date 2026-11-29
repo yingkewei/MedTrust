@@ -4,7 +4,7 @@
 
 Trustworthy Medical Image Analysis System Based on Multimodal Large Language Models and Visual Evidence Verification
 
-> 项目状态：需求与技术方案阶段。当前仓库初始化包仅包含规划文档、候选配置和开发规范，尚未实现模型推理或完成实验。所有性能指标均为待验证目标，不是已有成果。
+> 项目状态：已完成首轮上游源码审阅、环境诊断及最小工程基础，18 项 CPU 测试通过。GPU 主环境与权重访问仍未就绪，尚未实现真实模型推理或完成实验。实际进度见 [实施状态](docs/IMPLEMENTATION_STATUS.md)；所有性能指标仍是待验证目标。
 >
 > 仅用于科研、教学和公开基准评测；不用于临床诊断、治疗决策或真实患者管理。不要上传真实患者数据。
 
@@ -44,7 +44,24 @@ MedTrust 以 MedGemma-4B-IT 为基础，借鉴 MICCAI 2025 的 Vision-Amplified 
 
 ## 开发顺序
 
-先检查上游实现与真实模型最小推理；再复现 VASE 小样本流程；随后完成评估、风险路由、可视化；最后进行完整对比实验。暂不提供虚构的安装命令或已完成的运行示例。Codex 需要在实际环境确认依赖并生成正式安装说明。
+先检查上游实现与真实模型最小推理；再复现 VASE 小样本流程；随后完成评估、风险路由、可视化；最后进行完整对比实验。
+
+## 当前可运行内容
+
+目前只有可安装的核心契约、模型协议和环境诊断工具，无真实问答或 UI 命令。核心包不需要 torch，不自动下载模型。使用 Python 3.10/3.11 独立环境：
+
+```bash
+python -m pip install wheel==0.45.1
+python -m pip install --no-build-isolation --no-deps -e .
+python -m unittest discover -s tests -v
+python scripts/check_environment.py --output outputs/environment/check.json
+```
+
+`--require-gpu` 在 GPU 库/设备不可用时退出 2；CUDA 探测成功也不表示模型已可运行。实际本地/服务器检查、候选 GPU 安装方案及人工密码 SSH 检查方式见 [环境与部署](docs/ENVIRONMENT_AND_DEPLOYMENT.md)。服务器所有新文件只能放在用户指定的 `/media/userdisk4/kwying/` 下。
+
+- [实施状态、测试和阻塞项](docs/IMPLEMENTATION_STATUS.md)
+- [固定上游版本与真实代码发现](docs/UPSTREAM_LOCK.md)
+- [环境检查和部署候选方案](docs/ENVIRONMENT_AND_DEPLOYMENT.md)
 
 ## 公开仓库声明
 

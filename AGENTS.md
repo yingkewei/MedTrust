@@ -2,7 +2,7 @@
 
 ## 先读什么
 
-开始任何开发前，按顺序阅读 README.md、docs/01_PROJECT.md、docs/02_UPSTREAM.md、docs/03_ARCHITECTURE.md、docs/04_EXTENSIONS.md、docs/05_EVALUATION.md、docs/06_FEASIBILITY.md、docs/07_ROADMAP.md、docs/08_CODEX_START.md、THIRD_PARTY_NOTICES.md。当前仅规划阶段，不假设 src/ 已存在；配置草案仅作候选。
+开始任何开发前，按顺序阅读 README.md、docs/01_PROJECT.md、docs/02_UPSTREAM.md、docs/03_ARCHITECTURE.md、docs/04_EXTENSIONS.md、docs/05_EVALUATION.md、docs/06_FEASIBILITY.md、docs/07_ROADMAP.md、docs/08_CODEX_START.md、THIRD_PARTY_NOTICES.md，再核对 docs/IMPLEMENTATION_STATUS.md、docs/UPSTREAM_LOCK.md 和实际代码。当前已有最小工程基础，真实模型尚未运行；配置草案仅作候选。
 
 ## 工作准则
 
@@ -11,6 +11,7 @@
 - 独立实现放在 src/medtrust/，上游仓库优先单独 clone 到 gitignored external/；如需复制代码先核查许可和保留版权/NOTICE，记录改动。不要复制整个仓库、模型或数据进入本仓库。
 - 真实运行与 mock 严格分开。Mock 仅用于 CPU 单测、UI 接口测试，界面和输出必须标记 simulated；真实失败不得静默回退 mock，不得伪造结果。缺少 GPU/权重/访问权限时记录 blocker 和未完成测试。
 - Python 版本和 CUDA/PyTorch/Transformers 组合以实测为准，初选 Python 3.10/3.11、Linux CUDA；GREEN 单独环境。不要全局改系统包或驱动；不得将凭证写入代码、命令日志或提交。
+- 用户指定服务器只能在 `/media/userdisk4/kwying/` 下放置项目；采用 `/media/userdisk4/kwying/MedTrust/`，独立环境、模型/包缓存、数据、临时文件及输出也必须留在允许根目录，不占用系统盘或其他用户目录。
 - 先按小步任务开发，每步先确认接口、最小测试、再集成；提供可复现命令、失败说明、实际运行输出。不得未经明确许可提交大文件、公开数据、自动推送远端或强制推送。
 - 使用类型标注、dataclass/Pydantic 或等价结构、明确异常、配置化随机种子和模型参数；记录生成次数、耗时、设备、峰值显存、分数方向和版本。
 - 线上推理不能读取参考答案、测试标签或 GREEN 真实评分。所有阈值/权重在验证集确定并冻结；按图像 ID 分组防泄漏。测试集只用于最终评估，重复使用公开基准时披露。

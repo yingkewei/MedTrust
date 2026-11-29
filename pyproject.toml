@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medtrust"
+version = "0.1.0"
+description = "Research contracts and environment diagnostics for MedTrust"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = []
+
+[project.scripts]
+medtrust-check = "medtrust.environment:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

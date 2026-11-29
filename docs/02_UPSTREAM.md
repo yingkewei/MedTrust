@@ -1,12 +1,12 @@
 # 02 开源来源、复用策略及数据
 
-核心资料核查日期：2026-11-29。链接与公开说明已查阅，依赖安装、源码细节和模型权重未实测；首次实施必须固定 commit 并核查实际许可。公开可见不代表任意再分发。
+核心资料核查日期：2026-11-29。首轮已检查关键上游真实源码和许可并固定 commit，详见 [UPSTREAM_LOCK.md](UPSTREAM_LOCK.md)。GPU 依赖安装、模型权重及真实推理尚未实测。公开可见不代表任意再分发。
 
 | 优先级 | 项目 | 作用与复用方式 |
 |---|---|---|
 | P0 | [Merrical/VASE](https://github.com/Merrical/VASE) | MICCAI 2025 官方代码；优先外部 clone，复现后适配独立评分接口；MIT，保留原版权及许可 |
 | P0 | [Google-Health/medgemma](https://github.com/google-health/medgemma) | 官方模型示例；[4B-IT 权重与条款](https://huggingface.co/google/medgemma-4b-it)，权重需单独接受 Health AI Developer Foundations 条款 |
-| P0 | [lorenzkuhn/semantic_uncertainty](https://github.com/lorenzkuhn/semantic_uncertainty) | 语义熵参考实现，VASE 已借鉴；不要重复集成两个不一致的 SE 实现，先使用上游 SE |
+| P0 | [lorenzkuhn/semantic_uncertainty](https://github.com/lorenzkuhn/semantic_uncertainty)、[jlko/semantic_uncertainty](https://github.com/jlko/semantic_uncertainty) | 前者是已弃用的 ICLR 2023 旧实现；后者对应 Nature 2024，许可为 Clear BSD。VASE 内含适配版，先使用固定 VASE 的 SE，不重复集成 |
 | P0 | [Stanford-AIMI/GREEN](https://github.com/Stanford-AIMI/GREEN) | 医学文本错误评估；VASE 离线参考评分；单独环境，需参考答案，不放在线推理 |
 | P0 | [gradio-app/gradio](https://github.com/gradio-app/gradio) | Web 界面，Apache-2.0；本地私有服务 |
 | P1/P2 | [Awenbocc/GEMeX-Project](https://github.com/Awenbocc/GEMeX-Project) | ICCV 2025 可定位、可解释的胸片 VQA 基准；数据访问及许可另核查 |
@@ -36,7 +36,7 @@
 
 - Liao, Z., Hu, S., Zou, K., Fu, H., Zhen, L., Xia, Y. Vision-Amplified Semantic Entropy for Hallucination Detection in Medical Visual Question Answering. MICCAI, 2025. [会议页面](https://papers.miccai.org/miccai-2025/1005-Paper0083.html), [arXiv](https://arxiv.org/abs/2503.20504).
 - Lau et al. A dataset of clinically generated visual questions and answers about radiology images. Scientific Data, 2018. [原文](https://www.nature.com/articles/s41597-018-0022-8).
-- Farquhar et al. Detecting hallucinations in large language models using semantic entropy. Nature, 2024. [作者代码](https://github.com/lorenzkuhn/semantic_uncertainty).
+- Farquhar et al. Detecting hallucinations in large language models using semantic entropy. Nature, 2024. [作者代码](https://github.com/jlko/semantic_uncertainty).
 - GREEN: Generative Radiology Report Evaluation and Error Notation. Findings of EMNLP 2024. [作者代码](https://github.com/Stanford-AIMI/GREEN).
 
-实施时新增 `docs/UPSTREAM_LOCK.md`，每项记录 URL、commit SHA/tag、许可证、实际复用文件、改动内容、模型 revision、数据版本及使用限制。
+已新增 `docs/UPSTREAM_LOCK.md`，记录 URL、源码 SHA、许可证据、实际阅读文件和复用决策。模型 revision、数据版本在实际授权获取时补充；未获取项明确标记未验证。

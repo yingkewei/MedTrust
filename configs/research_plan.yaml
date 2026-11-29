@@ -5,8 +5,8 @@ model:
   revision: null  # pin after actual verification
   device: cuda
   dtype: bfloat16
-  max_new_tokens: 128
-  temperature: 0.1
+  max_new_tokens: 128  # project candidate; pinned VASE uses 200
+  temperature: 0.1  # primary answer only; pinned VASE auxiliary sampling uses 1.0
   batch_size: 1
 research:
   dataset: vqa-rad

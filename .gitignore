@@ -33,3 +33,7 @@ artifacts/
 *.key
 .DS_Store
 Thumbs.db
+*.egg-info/
+build/
+dist/
+.tmp/
