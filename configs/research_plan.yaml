@@ -1,0 +1,35 @@
+# Planning draft only; not a tested runtime config.
+status: proposed
+model:
+  id: google/medgemma-4b-it
+  revision: null  # pin after actual verification
+  device: cuda
+  dtype: bfloat16
+  max_new_tokens: 128
+  temperature: 0.1
+  batch_size: 1
+research:
+  dataset: vqa-rad
+  question_type: open
+  language: en
+  seed: 42
+  smoke_samples: 10
+  budgets:
+    initial: 3
+    maximum: 10
+  thresholds:
+    cheap_accept: null  # calibrate on validation, fail closed if unset
+    final_accept: null
+  local_evidence:
+    enabled: false
+    grid_size: 2
+  strategies:
+    - direct
+    - fixed_se
+    - fixed_vase
+    - dynamic
+  primary_positive_label: incorrect_answer
+ui:
+  host: 127.0.0.1
+  share: false
+  persist_uploads: false
