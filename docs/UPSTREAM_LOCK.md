@@ -2,7 +2,7 @@
 
 核查日期：2026-11-29（Asia/Shanghai）。项目起点：`838a86c3c2815af2d08c1f3b20fe835528f8b8e3`。
 
-本文件区分源码事实、实施决策与未验证条件。固定源码不等于已复现；本轮没有运行任何基础模型、NLI 模型或 GREEN，没有实验性能数据。`external/` 下源码仅作本地核查，未修改、未复制进 `src/`、不进入公开提交。
+本文件区分源码事实、实施决策与未验证条件。固定源码不等于已复现；M0核查时未运行任何基础模型、NLI或GREEN，M1真实运行证据另见IMPLEMENTATION_STATUS。`external/` 下源码仅作本地核查，未修改、未复制进 `src/`、不进入公开提交。
 
 ## 固定版本与复用边界
 
@@ -57,7 +57,7 @@ GREEN `setup.py` 声明：Python >=3.9,<3.13；torch >=2.4,<2.6；torchvision >=
 
 | 对象 | ID / 来源 | revision / 已核查状态 |
 |---|---|---|
-| MedGemma | `google/medgemma-4b-it` | 权重未下载，revision 尚未锁定；[模型页面](https://huggingface.co/google/medgemma-4b-it) 要求登录并接受独立 HAI-DEF 条款，公开仓库授权不代表权重授权 |
+| MedGemma | `google/medgemma-4b-it` | M1经官方API锁定 `290cda5eeccbee130f987c4ad74a59ae6f196408`；用户确认条款与下载，官方认证通过。服务器已经官方CDN取得完整权重及tokenizer，并验证官方SHA256；独立Python3.11环境、真实CUDA/BF16算子和单图VQA首调用/重复调用均通过，指标见实施状态。[模型条款](https://huggingface.co/google/medgemma-4b-it)独立于代码许可 |
 | NLI | `microsoft/deberta-v2-xlarge-mnli` | ID 由 VASE 实际代码确认；权重/数据卡许可与 revision 待 M1/M2 核查；未下载 |
 | GREEN | 上游使用 `StanfordAIMI/GREEN-radllama2-7b` | 名称需与 HF 实际仓库 canonical ID 对齐，模型 revision、基础模型许可和访问权限尚未验证；未下载 |
 | VQA-RAD HF 镜像 | `flaviagiammarino/vqa-rad` | [数据卡](https://huggingface.co/datasets/flaviagiammarino/vqa-rad/blob/main/README.md) 声明 CC0-1.0、train1793/test451，描述删除了原始数据中重复 triplet；未下载、未做图像重叠审计、revision 未锁定，不能声称与原始归档字节一致 |

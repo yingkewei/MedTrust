@@ -1,81 +1,84 @@
 # MedTrust 实施状态
 
-更新：2026-11-29（Asia/Shanghai）。基于仓库 `838a86c3c2815af2d08c1f3b20fe835528f8b8e3` 开始本轮本地开发；用户已授权将本轮代码与进度同步到 GitHub，版本以本文件所在提交及仓库历史为准。此文件是实际进度记录，规划文档中的性能目标仍非实验结果。
+更新：2026-11-30（Asia/Shanghai；真实模型测试完成于11月29日晚）。M0已发布版本为 `2d8ab6fb68066b87388d310ebf090731e31878db`；M1在其基础上实施。用户于11月30日明确授权提交并推送本轮代码、通用部署说明和测试汇总；发布结果以远端提交记录为准，原始证据仍保留本地。
 
 ## 当前结论
 
-已交付 M0 的源码审阅、环境检查、候选部署方案及可测试工程基础。**GPU 环境部署与权重访问仍未完成，M1 真实推理尚未开始，SE/VASE 尚未复现。** CPU 测试通过只能证明当前契约与诊断工具行为，不证明模型医学能力、推理可用性或算法改进。
+**M1通过：已获得真实MedGemma单图英文VQA结果。** 固定原定google/medgemma-4b-it，在独立Python3.11环境和空闲RTX4070 Ti SUPER上以BF16、batch_size=1运行CC0开发胸片，最终首调用与重复调用均成功。23项CPU测试、真实CUDA张量与BF16运算、pip check均通过。没有使用模拟模型替代验收，也不据单样本运行报告医学准确率。
 
-用户指定服务器项目、环境、缓存、数据、输出只能位于 `/media/userdisk4/kwying/` 下；采用 `/media/userdisk4/kwying/MedTrust/`。本轮服务器端只读检查，无项目安装或模型下载。
+M2及以后未实施。下一阶段是固定上游SE/VASE的小批次对照与独立离线评估；本轮不继续开发Gradio、RAG、Agent、局部视觉校验或动态路由。
 
-## 里程碑
+## 完成状态
 
-| 任务 | 状态 | 本轮证据 / 剩余工作 |
+| 项目 | 状态 | 证据与边界 |
 |---|---|---|
-| M0 T00 上游检查 | 本轮审阅完成 | VASE/MedGemma/GREEN/旧SE本地源码，新增SE来源与Gradio接口在线核查；固定SHA，见 UPSTREAM_LOCK。模型/数据revision在实际授权获取时再锁定，未声称复现完成 |
-| M0 T01 环境与许可 | 检查与方案完成；部署前置条件未满足 | 本地CPU工程测试、服务器两次只读报告；HF连通性、权重授权、GPU主环境仍未满足。GREEN许可文件与SE谱系复用边界已标明 |
-| 首轮工程基础 | 已实现并测试 | 可安装标准库核心包、模型Protocol、生成/分数契约、环境检查CLI、手动密码SSH检查脚本 |
-| M1 T02–T04 | 未实施真实适配/推理 | 尚无MedGemma具体适配器、数据加载器或真实smoke；不以Protocol替代T02验收 |
-| M2 T05–T07 | 未实施 | 已审阅真实代码，不等于集成；先解决上游间接导入、依赖锁、数据/模型revision和真实基线 |
-| M3 T08–T10 | 未实施 | 真实固定基线与验证集到位后再做动态预算和拒答 |
-| M4 T11–T13 | 未实施 | 本地Gradio界面、导出和GPU集成测试待M1/M2 |
-| M5/M6 | 未实施 | 无局部敏感性实验、完整指标图、结果报告或演示录像 |
+| M0源码与工程基础 | 已完成并发布 | 固定VASE/MedGemma/GREEN/SE谱系，最小契约与诊断，原18项CPU测试 |
+| HF网络排障 | 可用获取路线已验证；主站故障未根治 | 服务器主站DNS/TLS路径出现弱密钥叶证书、curl60。官方CDN实际可下载；未关闭TLS校验或修改系统DNS/CA |
+| 授权与官方下载 | 已完成 | 用户确认已接受条款并允许下载；显式固定官方endpoint后账号认证与受限文件读取成功 |
+| 完整权重与tokenizer | 已下载、校验、真实加载 | 两片权重合计8,600,277,880 bytes；LFS核对官方SHA256，普通文件核对官方Git blob；加载前再核对完整快照SHA256 |
+| 独立环境 | 已创建并验证 | 用户指定conda_envs根下medtrust-m1-py311，Python3.11.18；所有项目写入位于批准根目录，不安装到系统/base |
+| 推理依赖 | 已安装并验证 | PyTorch2.6.0+cu124、Transformers4.53.3；45个wheel先核对官方PyPI SHA256再离线安装，pip check通过 |
+| 真实适配器T02 | 已完成真实集成 | 复用官方AutoModel/AutoProcessor、SDPA、GemmaTokenizerFast，不重做视觉编码器，不自动下载或回退 |
+| 合法样本T03 | 已完成最小开发加载 | 官方示例CC0胸片，来源/许可/SHA256检查通过；不将其登记为基准数据集 |
+| GPU算子测试 | passed，真实 | CUDA精确算术与BF16 matmul/FP32参考比较，relative L2=0.00167265418 |
+| 真实模型smoke T04 | passed，真实 | 最终首调用/重复调用各1次generate、各1条候选，simulated=false；原始回答、token IDs和配置保留本地JSON |
+| M2及以后 | 未实施 | 无SE/VASE、GREEN评测、动态预算、UI、局部扰动、RAG或Agent |
 
-## 项目理解与技术决策
+## 真实模型配置与测量
 
-1. 目标是二维单图英文医学VQA的可靠性/预算权衡研究，中文用于界面；不是临床诊断、3D分割或基础模型训练。
-2. 现成基线包括MedGemma推理、NLI语义聚类、SE/VASE、RadFlag和GREEN。自主部分是后续动态预算/拒答策略和局部敏感性检查，不能把借用方法或加UI称为原创算法。
-3. 上游复用以固定版本外部源码和独立适配为主。本轮没有复制第三方算法进项目；VASE原实现保持不变。具体源码、参数、许可与风险见 [UPSTREAM_LOCK.md](UPSTREAM_LOCK.md)。
-4. 不能将规划的单一temperature0.1用于VASE全部生成：上游主回答0.1，20条辅助候选1.0。规划max_new_tokens128也不同于上游200；官方复现配置与公平预算实验配置需分别冻结。
-5. 原脚本双GPU、batch10、全词表generation scores的资源成本不小。服务器多卡16GB可作为候选，不宣称已满足24GB单卡目标。优先空闲4070分卡、batch1真实smoke，再测试顺序/分块采样。
-6. 标准库核心包不导入torch或联网；不存在默认mock模型、自动模型下载或真实失败后的模拟回退。Candidate/GenerationBatch要求明确simulated标志，测试夹具均显式为True。
-7. generation调用次数与候选数分开记录；不把 `model.generate()` 调用次数当成token级前向次数。缺失分数保持null，不能用0替代；分数方向显式存储。
-8. 原始诊断及后续模型输出保留gitignored outputs，公开仓库只接收有权分享的汇总和代码；推送必须先经用户确认。
+模型revision为 `290cda5eeccbee130f987c4ad74a59ae6f196408`。实际环境为Python3.11.18、PyTorch2.6.0+cu124、torchvision0.21.0、Transformers4.53.3、HF Hub0.34.4、accelerate1.8.1。GPU为16GB RTX4070 Ti SUPER，CUDA capability 8.9。使用BF16、batch1、SDPA、seed42、greedy、max_new_tokens=96、num_beams=1、use_cache=true；不保留生成scores/attentions/hidden states。
 
-## 环境实际检查
+样本为Stillwaterising的Chest Xray PA 3-8-2010，原始Wikimedia许可页为CC0；使用官方notebook的Google托管JPEG。实际JPEG SHA256为 `fe91f79efbb8e962895751757bc4c3bee10dcc42f94fb4c2a43ff795a6a453d0`。仅询问影像模态与身体部位，不读参考答案或测试标签。
 
-### 本地
+最终处理器为Gemma3Processor、GemmaTokenizerFast、Gemma3ImageProcessorFast。模型/processor加载计时6,983.336 ms，加载峰值allocated 9,482.063 MiB、reserved 9,486 MiB。此加载窗口不包含之前的完整文件哈希验证或Python依赖导入。
 
-- 用户确认无GPU；默认Python3.12.4 + torch2.11.0发生DLL/OSError，缺少关键模型依赖，未修改全局环境。
-- 新建项目Python3.10.9 `.venv`，安装wheel0.45.1和MedTrust0.1.0；不装模型依赖即可进行契约/环境工具测试。
-- 原始报告：`outputs/environment/local-global.json`、`local-cpu.json`；不进入Git。
+| 最终调用 | 预处理ms | generate ms | 单次总耗时ms | 峰值allocated MiB | 峰值reserved MiB | 输入/输出tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| first_call | 121.879 | 1,450.300 | 1,572.517 | 8,319.294 | 9,542 | 299 / 8 |
+| repeat_call | 103.007 | 834.165 | 937.632 | 8,319.294 | 9,542 | 299 / 8 |
 
-### 服务器
+单次总耗时包含预处理、已同步CUDA生成和解码，不含模型加载；输出token数含终止标记。历史字段名*_mb实际除以2^20，以上统一写MiB。两次解码答案一致，原始答案与完整解码文本不进入公开仓库。GPU算子脚本耗时513.347 ms、峰值allocated 9.754 MiB，与模型测试分开。
 
-- 已通过用户手动密码输入完成两轮SSH只读检查；未保存或读取密码。
-- 4×RTX4070 Ti SUPER 16GB、4×GTX1080 Ti 11GB，驱动550.54.15；多张4070当时空闲。运行前必须重新检查占用，未分配/占用任何GPU。
-- 默认Python3.8.10；允许目录内找到miniconda base Python3.14.9，均不直接作为主环境；有限路径扫描不等于全盘软件审计。
-- 允许的数据盘当时约245GiB可用、用户目录可写；根文件系统约28GiB可用。所有新文件必须留在用户指定根目录。
-- GitHub/PyPI/PyTorch索引HEAD成功；HF请求无HTTP响应，原因未定。未检查HF登录身份或模型文件访问权限，也未运行torch CUDA运算。
-- 原始报告：`outputs/environment/server-check.txt`；不进入Git。安装和部署命令见 [ENVIRONMENT_AND_DEPLOYMENT.md](ENVIRONMENT_AND_DEPLOYMENT.md)，候选配方未实际安装。
+这两次调用只是同一样本、同一进程的运行检查，没有多次重复的统计置信区间，不是吞吐基准、准确率、泛化评估或VASE复现。M2保存logits、多候选/NLI/扰动后的显存及耗时尚未验证。
 
-## 测试记录
+## 异常、恢复与技术决策
 
-| 检查 | 实际命令/操作 | 结果 |
+1. 服务器HF主站失败发生于TLS阶段，不能归因于模型授权。最终由本机验证TLS的官方请求取得短期官方CDN链接，在服务器直接下载并核对官方哈希；长期token未上传服务器。
+2. 首轮本机客户端继承HF_ENDPOINT镜像覆盖，认证失败。随后在导入客户端前固定HF官方endpoint，真实认证通过。已告知用户旧token可能发送至镜像，要求撤销并换新；未读取或公开token，实际撤销由用户完成，不能声称已核实撤销。
+3. 本机首轮大文件连接中断；服务器PyTorch索引/PyPI下载缓慢。仅中断本项目下载/安装进程，保留部分wheel，经aria2续传，并用清华TUNA作为包传输来源；45个wheel仍逐一核对原始PyPI SHA256。包镜像未参与HF认证/权重获取。
+4. 首次GPU任务在通过CPU测试后因私有远程脚本引号不闭合而停止，GPU算子尚未开始。修正脚本后真实CUDA/BF16测试通过；不把启动脚本错误记作算子失败。
+5. 初轮真实模型已成功回答，但慢版GemmaTokenizer未在skip_special_tokens=True时移除终止标记。实际对比同一快照的慢/快tokenizer后，使用官方快版；最终复测答案格式正常，另保留raw_decoded_text/output_token_ids。没有手工改模型回答或权重。初轮结果单独保留，不覆盖失败或格式异常记录。
+6. 所有真实模型失败均抛错并记录traceback，无CPU、量化或模拟模型回退。最终适配器与smoke源码哈希已与服务器实际文件核对。
+7. 后续VASE必须分别管理n_primary=1、n_original=10、n_perturbed=10，共21条生成，全部调用单独计入预算。本轮只记录要求，不实现动态策略。
+
+## 测试与证据
+
+| 检查 | 结果 | 性质 |
 |---|---|---|
-| 新测试先失败 | Python3.10 unittest发现测试，包尚不存在 | 2个测试模块因ModuleNotFoundError失败，随后实现并安装包 |
-| 独立venv | Python3.10.9 `-m venv .venv` | passed |
-| editable安装 | `.venv/Scripts/python.exe -m pip install --no-index --no-build-isolation --no-deps -e .` | passed；初次缺wheel，安装后沙盒花括号临时路径触发setuptools错误；授权在普通临时目录运行后成功 |
-| CPU契约/诊断单测 | `.venv/Scripts/python.exe -m unittest discover -s tests -v` | passed，18 tests，涵盖无效预算/分数、缺失风险、模拟标记、JSON导出保留候选/调用计数、探测崩溃/超时 |
-| 包依赖一致性 | `.venv/Scripts/python.exe -m pip check` | passed，No broken requirements found |
-| 无GPU依赖导入 | 导入medtrust和VisionQAModel后检查sys.modules | passed，torch_imported=False |
-| CLI及GPU gate | `medtrust-check --require-gpu --skip-torch` | 预期退出2；没有将跳过/缺torch记为ready |
-| 本地实际探测 | `scripts/check_environment.py --output ...` | passed：完整报告生成；CUDA不可用是资源结果，不是模型测试通过 |
-| SSH只读脚本 | 用户在原生SSH提示输入密码，两次读取完整BEGIN/END报告 | passed；第二次发现数据盘conda和可写目录 |
-| Python语法编译 | `.venv/Scripts/python.exe -m compileall -q src scripts tests` | passed |
-| SSH脚本语法 | PowerShell Parser.ParseFile 检查connect_server.ps1；Git Bash `-n scripts/check_server.sh` | passed；Bash在沙盒中遇到命名对象权限问题，授权沙盒外只读语法检查通过；shell脚本也已在服务器实际执行 |
-| 差异格式 | `git diff --check` | passed；交付前再次检查 |
-| 真实MedGemma/GPU smoke | 未执行 | skipped：主环境未安装、HF连通/授权/revision/权重与合法开发样本未就绪 |
-| SE/VASE/GREEN真实评估 | 未执行 | skipped：依赖M1及基线适配；无指标、无实验图 |
+| 本地unittest discover -s tests -v | passed，23 tests | CPU契约/校验；新5项覆盖revision、输入prompt、快照缺失/损坏、依赖故障无回退 |
+| 服务器同组CPU测试 | passed，23 tests | 最终源码实际执行；不加载医学模拟模型 |
+| pip check与torch导入 | passed | 实际独立环境，CUDA12.4编译版本 |
+| CUDA张量/BF16矩阵乘法 | passed | 真实GPU算子，非模型能力测试 |
+| MedGemma首调用与重复调用 | passed | 最终两次真实生成，BF16/batch1，无模型mock |
+| 初轮原始结果保留 | passed | 慢tokenizer控制标记问题如实记录，最终复测另存 |
+| 服务器源码manifest与运行脚本哈希 | passed | 19项文件校验及最终适配器/smoke哈希对应实际运行 |
+| 证据包SSH取回与SHA256 | passed | 服务器/本机证据ZIP哈希一致 |
+| Git差异与公开路径检查 | passed | 无差异格式错误；当前公开文件无已知内部IP、用户名、个人绝对路径，私有文件被忽略 |
 
-CPU测试没有运行任何模拟医学模型，只有标记为synthetic的契约夹具和标准库mock的环境子进程返回值。没有生成伪造预测、评分或性能数据。
+最终原始证据在服务器outputs/m1、outputs/environment及本机outputs/m1/retrieved；SSH任务日志在本机outputs/remote。最终JSON为outputs/m1/retrieved/outputs/m1/medgemma-smoke.json，GPU报告为同目录层级的outputs/environment/gpu-smoke.json。初轮模型JSON以medgemma-smoke-initial.json单独保留。证据包SHA256为 `021f6b09a2a5c0c7c58fa546dfadeaa8cdfa80237a7e9faee8a755f2d0cf7f5a`。均在Git忽略目录，不公开原始医学图像、模型回答、GPU UUID、签名链接或凭证。
 
-## 问题与下一步
+CPU测试中的标准库mock仅用于依赖故障分支；本轮没有以模拟生成结果验收模型。
 
-1. **先解除部署前置条件**：服务器HF HTTPS排障；在允许目录创建独立Python3.11主环境，导入torch并实际做CUDA/BF16运算。conda channel/条款和可用性尚未验证，不能把base路径存在当成安装成功。
-2. **权重授权与小元数据检查**：用户接受MedGemma条款并在终端认证，核查model/processor/NLI/GREEN精确revision与权利范围。大权重下载前确认；token不进入聊天或仓库。
-3. **M1**：实现真实MedGemma适配器与有许可的开发样本加载，batch1单图真实smoke；固定输入格式、提示、采样配置、模型revision、时间/显存记录。不读取参考答案作在线信号。
-4. **M2**：为VASE无关顶层导入、路径/device/seed配置提供最小可审核补丁；真实同输入对照SE/VASE，再跑开发小批次。GPU显存、padding/logprob边界和语义聚类等效性用证据验收。
-5. 基线可用后才做动态预算与拒答，按图像分组校准并冻结测试协议。16GB显存、实际HF网络和NLI/评估器代价是当前主要不确定性。
+## 部署、隐私与复现边界
 
-本次 GitHub 同步包含本轮代码、测试、上游审阅和部署方案；不包含 external 克隆、独立环境、原始机器日志、凭证、模型权重或医学数据。服务器环境安装和大权重下载仍未执行。用户要求先同步当前状态，后续实施方向另行讨论。
+真实允许根目录、项目路径、环境根目录和Conda启动器保存在gitignored configs/deployment.local.env；公开模板使用MEDTRUST_ALLOWED_ROOT、MEDTRUST_ROOT、MEDTRUST_ENV_ROOT、MEDTRUST_CONDA。环境名为medtrust-m1-py311，模型/缓存/样本/临时文件及输出在批准目录内。Conda register_envs=false已实测，未将系统或base作为安装目标。
+
+本轮通用化当前文件中的内部信息，不重写Git历史；旧提交仍可能含路径。认证缓存、私有辅助工具、机器原始日志、权重、图像和原始回答排除在Git外；仅按用户明确授权发布代码和汇总文档。
+
+requirements/m1-linux-py311.lock记录45个实际下载wheel的固定版本与官方SHA256；scripts/m1_setup.sh整理为按该清单安装的通用入口。原始恢复安装路径已经实测，整理后的脚本未在另一全新prefix重复完整下载；不能把静态/已安装环境校验写成全新部署复测。
+
+## 待办与剩余不确定性
+
+M1本轮核心无阻塞。HF主站DNS/TLS原始原因仍未定位到责任环节，短期CDN链接失效后需由官方授权请求重新获取。当前仅证实一个CC0开发样本、短回答、batch1可用；长输出、多候选保留scores和NLI联合显存需要M2重新实测。
+
+后续优先固定NLI模型的revision/许可，处理上游无关OpenAI顶层导入，按相同输入与token/logprob对照复用SE/VASE；先验证顺序或分块采样的等效性，再开展固定预算小批次和离线GREEN评测。基准图像划分审计、验证/测试分离与阈值冻结仍未完成，不登记任何实验成绩。

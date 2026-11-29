@@ -2,13 +2,17 @@
 status: proposed
 model:
   id: google/medgemma-4b-it
-  revision: null  # pin after actual verification
+  revision: 290cda5eeccbee130f987c4ad74a59ae6f196408  # verified M1 snapshot; this YAML remains a planning draft
   device: cuda
   dtype: bfloat16
   max_new_tokens: 128  # project candidate; pinned VASE uses 200
   temperature: 0.1  # primary answer only; pinned VASE auxiliary sampling uses 1.0
   batch_size: 1
 research:
+  official_vase_reference:  # accounting requirement, not an implemented dynamic policy
+    primary_answers: 1
+    original_candidates: 10
+    perturbed_candidates: 10
   dataset: vqa-rad
   question_type: open
   language: en
