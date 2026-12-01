@@ -1,0 +1,1374 @@
+{
+  "simulated": false,
+  "scope": "frozen internal image-disjoint test; patient independence not established",
+  "green_sha256": "0b11e5a8f5c5f732f39ae5371199da37937890bb228644d7ee4ddf27d4b3f850",
+  "conditions": {
+    "B0": {
+      "auroc": 0.7386666666666667,
+      "auprc_average_precision": 0.8135969943278476,
+      "aurc_discrete_mean": 0.45171293595133033,
+      "risk_coverage_curve": [
+        {
+          "coverage": 0.025,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.05,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.075,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.1,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.125,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.15,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.175,
+          "risk": 0.2857142857142857
+        },
+        {
+          "coverage": 0.2,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.225,
+          "risk": 0.2222222222222222
+        },
+        {
+          "coverage": 0.25,
+          "risk": 0.2
+        },
+        {
+          "coverage": 0.275,
+          "risk": 0.2727272727272727
+        },
+        {
+          "coverage": 0.3,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.325,
+          "risk": 0.38461538461538464
+        },
+        {
+          "coverage": 0.35,
+          "risk": 0.42857142857142855
+        },
+        {
+          "coverage": 0.375,
+          "risk": 0.4666666666666667
+        },
+        {
+          "coverage": 0.4,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.425,
+          "risk": 0.47058823529411764
+        },
+        {
+          "coverage": 0.45,
+          "risk": 0.4444444444444444
+        },
+        {
+          "coverage": 0.475,
+          "risk": 0.42105263157894735
+        },
+        {
+          "coverage": 0.5,
+          "risk": 0.45
+        },
+        {
+          "coverage": 0.525,
+          "risk": 0.47619047619047616
+        },
+        {
+          "coverage": 0.55,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.575,
+          "risk": 0.5217391304347826
+        },
+        {
+          "coverage": 0.6,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.625,
+          "risk": 0.52
+        },
+        {
+          "coverage": 0.65,
+          "risk": 0.5384615384615384
+        },
+        {
+          "coverage": 0.675,
+          "risk": 0.5185185185185185
+        },
+        {
+          "coverage": 0.7,
+          "risk": 0.5357142857142857
+        },
+        {
+          "coverage": 0.725,
+          "risk": 0.5517241379310345
+        },
+        {
+          "coverage": 0.75,
+          "risk": 0.5333333333333333
+        },
+        {
+          "coverage": 0.775,
+          "risk": 0.5483870967741935
+        },
+        {
+          "coverage": 0.8,
+          "risk": 0.5625
+        },
+        {
+          "coverage": 0.825,
+          "risk": 0.5757575757575758
+        },
+        {
+          "coverage": 0.85,
+          "risk": 0.5882352941176471
+        },
+        {
+          "coverage": 0.875,
+          "risk": 0.6
+        },
+        {
+          "coverage": 0.9,
+          "risk": 0.6111111111111112
+        },
+        {
+          "coverage": 0.925,
+          "risk": 0.5945945945945946
+        },
+        {
+          "coverage": 0.95,
+          "risk": 0.6052631578947368
+        },
+        {
+          "coverage": 0.975,
+          "risk": 0.6153846153846154
+        },
+        {
+          "coverage": 1.0,
+          "risk": 0.625
+        }
+      ],
+      "coverage": 1.0,
+      "accepted_error_rate": 0.625,
+      "n": 40,
+      "error_positive_count": 25,
+      "single_class": false,
+      "aug_official_101_points": 0.6181402764382987,
+      "single_stage_raw_diagnostic": {
+        "auroc": 0.7386666666666667,
+        "auprc_average_precision": 0.8135969943278476,
+        "aurc_discrete_mean": 0.45171293595133033
+      },
+      "green_mean": 0.4583333333333333,
+      "generated_candidates": 840,
+      "generated_effective_tokens": 15883,
+      "generate_attempts": 840,
+      "nli_actual_calls": 4188,
+      "real_latency_mean_ms": 39109.47900325991,
+      "real_latency_median_ms": 36573.388752527535,
+      "real_latency_total_ms": 1564379.1601303965,
+      "generation_total_ms": 1352063.1865402684,
+      "perturbation_total_ms": 29511.12594548613,
+      "image_prepare_total_ms": 539.2071111127734,
+      "nli_stage_total_ms": 178940.3640218079,
+      "nli_forward_total_ms": 177551.08140967786,
+      "scoring_and_route_total_ms": 76.94892399013042,
+      "medgemma_peak_allocated_mib": 8323.93896484375,
+      "medgemma_peak_reserved_mib": 9560.0,
+      "nli_peak_allocated_mib": 3497.45703125,
+      "nli_peak_reserved_mib": 3630.0,
+      "warmup_generated_candidates": 6,
+      "warmup_nli_forwards": 2,
+      "worker_loop_total_ms_including_audit_writes": 1564889.6810570732,
+      "failures": 0,
+      "answer_label_reuse": "Verified identical question+primary-answer SHA256 for every condition",
+      "stage_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 40
+      },
+      "startup_metrics": [
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5583.075060509145,
+          "nli_load_ms": 5141.198602505028,
+          "warmup_ms": 5820.361429825425,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        },
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5518.1378573179245,
+          "nli_load_ms": 5096.174047328532,
+          "warmup_ms": 5669.54280436039,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        }
+      ]
+    },
+    "B1": {
+      "auroc": 0.8293333333333334,
+      "auprc_average_precision": 0.8653932862706852,
+      "aurc_discrete_mean": 0.3549106732387476,
+      "risk_coverage_curve": [
+        {
+          "coverage": 0.025,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.05,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.075,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.1,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.125,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.15,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.175,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.2,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.225,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.25,
+          "risk": 0.1
+        },
+        {
+          "coverage": 0.275,
+          "risk": 0.18181818181818182
+        },
+        {
+          "coverage": 0.3,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.325,
+          "risk": 0.3076923076923077
+        },
+        {
+          "coverage": 0.35,
+          "risk": 0.35714285714285715
+        },
+        {
+          "coverage": 0.375,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.4,
+          "risk": 0.375
+        },
+        {
+          "coverage": 0.425,
+          "risk": 0.35294117647058826
+        },
+        {
+          "coverage": 0.45,
+          "risk": 0.3888888888888889
+        },
+        {
+          "coverage": 0.475,
+          "risk": 0.3684210526315789
+        },
+        {
+          "coverage": 0.5,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.525,
+          "risk": 0.42857142857142855
+        },
+        {
+          "coverage": 0.55,
+          "risk": 0.45454545454545453
+        },
+        {
+          "coverage": 0.575,
+          "risk": 0.43478260869565216
+        },
+        {
+          "coverage": 0.6,
+          "risk": 0.4583333333333333
+        },
+        {
+          "coverage": 0.625,
+          "risk": 0.48
+        },
+        {
+          "coverage": 0.65,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.675,
+          "risk": 0.48148148148148145
+        },
+        {
+          "coverage": 0.7,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.725,
+          "risk": 0.5172413793103449
+        },
+        {
+          "coverage": 0.75,
+          "risk": 0.5333333333333333
+        },
+        {
+          "coverage": 0.775,
+          "risk": 0.5483870967741935
+        },
+        {
+          "coverage": 0.8,
+          "risk": 0.5625
+        },
+        {
+          "coverage": 0.825,
+          "risk": 0.5757575757575758
+        },
+        {
+          "coverage": 0.85,
+          "risk": 0.5882352941176471
+        },
+        {
+          "coverage": 0.875,
+          "risk": 0.6
+        },
+        {
+          "coverage": 0.9,
+          "risk": 0.6111111111111112
+        },
+        {
+          "coverage": 0.925,
+          "risk": 0.5945945945945946
+        },
+        {
+          "coverage": 0.95,
+          "risk": 0.6052631578947368
+        },
+        {
+          "coverage": 0.975,
+          "risk": 0.6153846153846154
+        },
+        {
+          "coverage": 1.0,
+          "risk": 0.625
+        }
+      ],
+      "coverage": 1.0,
+      "accepted_error_rate": 0.625,
+      "n": 40,
+      "error_positive_count": 25,
+      "single_class": false,
+      "aug_official_101_points": 0.6684789343099379,
+      "single_stage_raw_diagnostic": {
+        "auroc": 0.8293333333333334,
+        "auprc_average_precision": 0.8653932862706852,
+        "aurc_discrete_mean": 0.3549106732387476
+      },
+      "green_mean": 0.4583333333333333,
+      "generated_candidates": 840,
+      "generated_effective_tokens": 15671,
+      "generate_attempts": 200,
+      "nli_actual_calls": 4260,
+      "real_latency_mean_ms": 19559.038096340373,
+      "real_latency_median_ms": 17870.239289477468,
+      "real_latency_total_ms": 782361.5238536149,
+      "generation_total_ms": 559640.3403310105,
+      "perturbation_total_ms": 29157.344691455364,
+      "image_prepare_total_ms": 528.1488141044974,
+      "nli_stage_total_ms": 190801.53221450746,
+      "nli_forward_total_ms": 189359.71646383405,
+      "scoring_and_route_total_ms": 80.038339830935,
+      "medgemma_peak_allocated_mib": 8779.79248046875,
+      "medgemma_peak_reserved_mib": 9558.0,
+      "nli_peak_allocated_mib": 3483.91796875,
+      "nli_peak_reserved_mib": 3598.0,
+      "warmup_generated_candidates": 6,
+      "warmup_nli_forwards": 2,
+      "worker_loop_total_ms_including_audit_writes": 782753.5958066583,
+      "failures": 0,
+      "answer_label_reuse": "Verified identical question+primary-answer SHA256 for every condition",
+      "stage_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 40
+      },
+      "startup_metrics": [
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5795.549836009741,
+          "nli_load_ms": 5058.536736294627,
+          "warmup_ms": 5864.876074716449,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        },
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5788.545848801732,
+          "nli_load_ms": 5154.863358475268,
+          "warmup_ms": 5751.795971766114,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        }
+      ]
+    },
+    "B2": {
+      "auroc": 0.7013333333333334,
+      "auprc_average_precision": 0.8105066184280615,
+      "aurc_discrete_mean": 0.5252124416927825,
+      "risk_coverage_curve": [
+        {
+          "coverage": 0.025,
+          "risk": 1.0
+        },
+        {
+          "coverage": 0.05,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.075,
+          "risk": 0.6666666666666666
+        },
+        {
+          "coverage": 0.1,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.125,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.15,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.175,
+          "risk": 0.5714285714285714
+        },
+        {
+          "coverage": 0.2,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.225,
+          "risk": 0.4444444444444444
+        },
+        {
+          "coverage": 0.25,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.275,
+          "risk": 0.45454545454545453
+        },
+        {
+          "coverage": 0.3,
+          "risk": 0.4166666666666667
+        },
+        {
+          "coverage": 0.325,
+          "risk": 0.38461538461538464
+        },
+        {
+          "coverage": 0.35,
+          "risk": 0.42857142857142855
+        },
+        {
+          "coverage": 0.375,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.4,
+          "risk": 0.4375
+        },
+        {
+          "coverage": 0.425,
+          "risk": 0.47058823529411764
+        },
+        {
+          "coverage": 0.45,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.475,
+          "risk": 0.47368421052631576
+        },
+        {
+          "coverage": 0.5,
+          "risk": 0.45
+        },
+        {
+          "coverage": 0.525,
+          "risk": 0.47619047619047616
+        },
+        {
+          "coverage": 0.55,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.575,
+          "risk": 0.5217391304347826
+        },
+        {
+          "coverage": 0.6,
+          "risk": 0.5416666666666666
+        },
+        {
+          "coverage": 0.625,
+          "risk": 0.52
+        },
+        {
+          "coverage": 0.65,
+          "risk": 0.5384615384615384
+        },
+        {
+          "coverage": 0.675,
+          "risk": 0.5555555555555556
+        },
+        {
+          "coverage": 0.7,
+          "risk": 0.5357142857142857
+        },
+        {
+          "coverage": 0.725,
+          "risk": 0.5172413793103449
+        },
+        {
+          "coverage": 0.75,
+          "risk": 0.5333333333333333
+        },
+        {
+          "coverage": 0.775,
+          "risk": 0.5483870967741935
+        },
+        {
+          "coverage": 0.8,
+          "risk": 0.5625
+        },
+        {
+          "coverage": 0.825,
+          "risk": 0.5757575757575758
+        },
+        {
+          "coverage": 0.85,
+          "risk": 0.5882352941176471
+        },
+        {
+          "coverage": 0.875,
+          "risk": 0.5714285714285714
+        },
+        {
+          "coverage": 0.9,
+          "risk": 0.5833333333333334
+        },
+        {
+          "coverage": 0.925,
+          "risk": 0.5945945945945946
+        },
+        {
+          "coverage": 0.95,
+          "risk": 0.6052631578947368
+        },
+        {
+          "coverage": 0.975,
+          "risk": 0.6153846153846154
+        },
+        {
+          "coverage": 1.0,
+          "risk": 0.625
+        }
+      ],
+      "coverage": 1.0,
+      "accepted_error_rate": 0.625,
+      "n": 40,
+      "error_positive_count": 25,
+      "single_class": false,
+      "aug_official_101_points": 0.5086155411492639,
+      "single_stage_raw_diagnostic": {
+        "auroc": 0.7013333333333334,
+        "auprc_average_precision": 0.8105066184280615,
+        "aurc_discrete_mean": 0.5252124416927825
+      },
+      "green_mean": 0.4583333333333333,
+      "generated_candidates": 440,
+      "generated_effective_tokens": 8258,
+      "generate_attempts": 440,
+      "nli_actual_calls": 1564,
+      "real_latency_mean_ms": 22236.799539835192,
+      "real_latency_median_ms": 20419.788213446736,
+      "real_latency_total_ms": 889471.9815934077,
+      "generation_total_ms": 800343.8296020031,
+      "perturbation_total_ms": 14832.74721633643,
+      "image_prepare_total_ms": 496.5177895501256,
+      "nli_stage_total_ms": 72020.68544086069,
+      "nli_forward_total_ms": 71454.36372887343,
+      "scoring_and_route_total_ms": 57.406265288591385,
+      "medgemma_peak_allocated_mib": 8323.93896484375,
+      "medgemma_peak_reserved_mib": 9560.0,
+      "nli_peak_allocated_mib": 3492.7119140625,
+      "nli_peak_reserved_mib": 3598.0,
+      "warmup_generated_candidates": 6,
+      "warmup_nli_forwards": 2,
+      "worker_loop_total_ms_including_audit_writes": 889800.3029106185,
+      "failures": 0,
+      "answer_label_reuse": "Verified identical question+primary-answer SHA256 for every condition",
+      "stage_counts": {
+        "1": 0,
+        "2": 40,
+        "3": 0
+      },
+      "startup_metrics": [
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5597.212148830295,
+          "nli_load_ms": 5009.3087535351515,
+          "warmup_ms": 5875.555731356144,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        },
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5483.867986127734,
+          "nli_load_ms": 4898.727783933282,
+          "warmup_ms": 5792.395164258778,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        }
+      ]
+    },
+    "R0": {
+      "auroc": 0.6826666666666666,
+      "auprc_average_precision": 0.7395555555555556,
+      "aurc_discrete_mean": 0.47604440454508606,
+      "risk_coverage_curve": [
+        {
+          "coverage": 0.025,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.05,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.075,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.1,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.125,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.15,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.175,
+          "risk": 0.2857142857142857
+        },
+        {
+          "coverage": 0.2,
+          "risk": 0.375
+        },
+        {
+          "coverage": 0.225,
+          "risk": 0.4444444444444444
+        },
+        {
+          "coverage": 0.25,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.275,
+          "risk": 0.36363636363636365
+        },
+        {
+          "coverage": 0.3,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.325,
+          "risk": 0.38461538461538464
+        },
+        {
+          "coverage": 0.35,
+          "risk": 0.42857142857142855
+        },
+        {
+          "coverage": 0.375,
+          "risk": 0.4666666666666667
+        },
+        {
+          "coverage": 0.4,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.425,
+          "risk": 0.5294117647058824
+        },
+        {
+          "coverage": 0.45,
+          "risk": 0.5555555555555556
+        },
+        {
+          "coverage": 0.475,
+          "risk": 0.5789473684210527
+        },
+        {
+          "coverage": 0.5,
+          "risk": 0.55
+        },
+        {
+          "coverage": 0.525,
+          "risk": 0.5238095238095238
+        },
+        {
+          "coverage": 0.55,
+          "risk": 0.5454545454545454
+        },
+        {
+          "coverage": 0.575,
+          "risk": 0.5217391304347826
+        },
+        {
+          "coverage": 0.6,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.625,
+          "risk": 0.52
+        },
+        {
+          "coverage": 0.65,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.675,
+          "risk": 0.5185185185185185
+        },
+        {
+          "coverage": 0.7,
+          "risk": 0.5357142857142857
+        },
+        {
+          "coverage": 0.725,
+          "risk": 0.5517241379310345
+        },
+        {
+          "coverage": 0.75,
+          "risk": 0.5333333333333333
+        },
+        {
+          "coverage": 0.775,
+          "risk": 0.5483870967741935
+        },
+        {
+          "coverage": 0.8,
+          "risk": 0.53125
+        },
+        {
+          "coverage": 0.825,
+          "risk": 0.5454545454545454
+        },
+        {
+          "coverage": 0.85,
+          "risk": 0.5588235294117647
+        },
+        {
+          "coverage": 0.875,
+          "risk": 0.5714285714285714
+        },
+        {
+          "coverage": 0.9,
+          "risk": 0.5833333333333334
+        },
+        {
+          "coverage": 0.925,
+          "risk": 0.5945945945945946
+        },
+        {
+          "coverage": 0.95,
+          "risk": 0.6052631578947368
+        },
+        {
+          "coverage": 0.975,
+          "risk": 0.6153846153846154
+        },
+        {
+          "coverage": 1.0,
+          "risk": 0.625
+        }
+      ],
+      "coverage": 1.0,
+      "accepted_error_rate": 0.625,
+      "n": 40,
+      "error_positive_count": 25,
+      "single_class": false,
+      "aug_official_101_points": 0.5143344097301111,
+      "single_stage_raw_diagnostic": {
+        "auroc": 0.7386666666666667,
+        "auprc_average_precision": 0.8135969943278476,
+        "aurc_discrete_mean": 0.45171293595133033
+      },
+      "green_mean": 0.4583333333333333,
+      "generated_candidates": 840,
+      "generated_effective_tokens": 15883,
+      "generate_attempts": 840,
+      "nli_actual_calls": 5934,
+      "real_latency_mean_ms": 46861.63573744707,
+      "real_latency_median_ms": 44469.86738173291,
+      "real_latency_total_ms": 1874465.4294978827,
+      "generation_total_ms": 1576271.8433104455,
+      "perturbation_total_ms": 29720.121425576508,
+      "image_prepare_total_ms": 507.11448676884174,
+      "nli_stage_total_ms": 264672.7075148374,
+      "nli_forward_total_ms": 262453.26125063,
+      "scoring_and_route_total_ms": 14.309486374258995,
+      "medgemma_peak_allocated_mib": 8323.93896484375,
+      "medgemma_peak_reserved_mib": 9560.0,
+      "nli_peak_allocated_mib": 3497.45703125,
+      "nli_peak_reserved_mib": 3630.0,
+      "warmup_generated_candidates": 6,
+      "warmup_nli_forwards": 2,
+      "worker_loop_total_ms_including_audit_writes": 1874975.8667061105,
+      "failures": 0,
+      "answer_label_reuse": "Verified identical question+primary-answer SHA256 for every condition",
+      "stage_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 40
+      },
+      "startup_metrics": [
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5818.4164529666305,
+          "nli_load_ms": 5128.908575512469,
+          "warmup_ms": 6936.017868109047,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        },
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5586.605712771416,
+          "nli_load_ms": 5112.97220364213,
+          "warmup_ms": 6999.8473934829235,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        }
+      ]
+    },
+    "R1": {
+      "auroc": 0.6826666666666666,
+      "auprc_average_precision": 0.7395555555555556,
+      "aurc_discrete_mean": 0.47604440454508606,
+      "risk_coverage_curve": [
+        {
+          "coverage": 0.025,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.05,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.075,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.1,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.125,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.15,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.175,
+          "risk": 0.2857142857142857
+        },
+        {
+          "coverage": 0.2,
+          "risk": 0.375
+        },
+        {
+          "coverage": 0.225,
+          "risk": 0.4444444444444444
+        },
+        {
+          "coverage": 0.25,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.275,
+          "risk": 0.36363636363636365
+        },
+        {
+          "coverage": 0.3,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.325,
+          "risk": 0.38461538461538464
+        },
+        {
+          "coverage": 0.35,
+          "risk": 0.42857142857142855
+        },
+        {
+          "coverage": 0.375,
+          "risk": 0.4666666666666667
+        },
+        {
+          "coverage": 0.4,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.425,
+          "risk": 0.5294117647058824
+        },
+        {
+          "coverage": 0.45,
+          "risk": 0.5555555555555556
+        },
+        {
+          "coverage": 0.475,
+          "risk": 0.5789473684210527
+        },
+        {
+          "coverage": 0.5,
+          "risk": 0.55
+        },
+        {
+          "coverage": 0.525,
+          "risk": 0.5238095238095238
+        },
+        {
+          "coverage": 0.55,
+          "risk": 0.5454545454545454
+        },
+        {
+          "coverage": 0.575,
+          "risk": 0.5217391304347826
+        },
+        {
+          "coverage": 0.6,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.625,
+          "risk": 0.52
+        },
+        {
+          "coverage": 0.65,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.675,
+          "risk": 0.5185185185185185
+        },
+        {
+          "coverage": 0.7,
+          "risk": 0.5357142857142857
+        },
+        {
+          "coverage": 0.725,
+          "risk": 0.5517241379310345
+        },
+        {
+          "coverage": 0.75,
+          "risk": 0.5333333333333333
+        },
+        {
+          "coverage": 0.775,
+          "risk": 0.5483870967741935
+        },
+        {
+          "coverage": 0.8,
+          "risk": 0.53125
+        },
+        {
+          "coverage": 0.825,
+          "risk": 0.5454545454545454
+        },
+        {
+          "coverage": 0.85,
+          "risk": 0.5588235294117647
+        },
+        {
+          "coverage": 0.875,
+          "risk": 0.5714285714285714
+        },
+        {
+          "coverage": 0.9,
+          "risk": 0.5833333333333334
+        },
+        {
+          "coverage": 0.925,
+          "risk": 0.5945945945945946
+        },
+        {
+          "coverage": 0.95,
+          "risk": 0.6052631578947368
+        },
+        {
+          "coverage": 0.975,
+          "risk": 0.6153846153846154
+        },
+        {
+          "coverage": 1.0,
+          "risk": 0.625
+        }
+      ],
+      "coverage": 1.0,
+      "accepted_error_rate": 0.625,
+      "n": 40,
+      "error_positive_count": 25,
+      "single_class": false,
+      "aug_official_101_points": 0.5143344097301111,
+      "single_stage_raw_diagnostic": {
+        "auroc": 0.7386666666666667,
+        "auprc_average_precision": 0.8135969943278476,
+        "aurc_discrete_mean": 0.45171293595133033
+      },
+      "green_mean": 0.4583333333333333,
+      "generated_candidates": 840,
+      "generated_effective_tokens": 15883,
+      "generate_attempts": 840,
+      "nli_actual_calls": 3342,
+      "real_latency_mean_ms": 44461.089851590805,
+      "real_latency_median_ms": 40194.86098876223,
+      "real_latency_total_ms": 1778443.5940636322,
+      "generation_total_ms": 1594102.9444755986,
+      "perturbation_total_ms": 29719.70689482987,
+      "image_prepare_total_ms": 520.1469538733363,
+      "nli_stage_total_ms": 150814.2665149644,
+      "nli_forward_total_ms": 149520.5766223371,
+      "scoring_and_route_total_ms": 13.160575181245804,
+      "medgemma_peak_allocated_mib": 8323.93896484375,
+      "medgemma_peak_reserved_mib": 9560.0,
+      "nli_peak_allocated_mib": 3497.45703125,
+      "nli_peak_reserved_mib": 3630.0,
+      "warmup_generated_candidates": 6,
+      "warmup_nli_forwards": 2,
+      "worker_loop_total_ms_including_audit_writes": 1778923.3343089,
+      "failures": 0,
+      "answer_label_reuse": "Verified identical question+primary-answer SHA256 for every condition",
+      "stage_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 40
+      },
+      "startup_metrics": [
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 6145.344542339444,
+          "nli_load_ms": 5090.38948174566,
+          "warmup_ms": 7086.861686781049,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        },
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5528.212026692927,
+          "nli_load_ms": 5070.278445258737,
+          "warmup_ms": 6730.612630024552,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        }
+      ]
+    },
+    "R2": {
+      "auroc": 0.6826666666666666,
+      "auprc_average_precision": 0.7395555555555556,
+      "aurc_discrete_mean": 0.47604440454508606,
+      "risk_coverage_curve": [
+        {
+          "coverage": 0.025,
+          "risk": 0.0
+        },
+        {
+          "coverage": 0.05,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.075,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.1,
+          "risk": 0.25
+        },
+        {
+          "coverage": 0.125,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.15,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.175,
+          "risk": 0.2857142857142857
+        },
+        {
+          "coverage": 0.2,
+          "risk": 0.375
+        },
+        {
+          "coverage": 0.225,
+          "risk": 0.4444444444444444
+        },
+        {
+          "coverage": 0.25,
+          "risk": 0.4
+        },
+        {
+          "coverage": 0.275,
+          "risk": 0.36363636363636365
+        },
+        {
+          "coverage": 0.3,
+          "risk": 0.3333333333333333
+        },
+        {
+          "coverage": 0.325,
+          "risk": 0.38461538461538464
+        },
+        {
+          "coverage": 0.35,
+          "risk": 0.42857142857142855
+        },
+        {
+          "coverage": 0.375,
+          "risk": 0.4666666666666667
+        },
+        {
+          "coverage": 0.4,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.425,
+          "risk": 0.5294117647058824
+        },
+        {
+          "coverage": 0.45,
+          "risk": 0.5555555555555556
+        },
+        {
+          "coverage": 0.475,
+          "risk": 0.5789473684210527
+        },
+        {
+          "coverage": 0.5,
+          "risk": 0.55
+        },
+        {
+          "coverage": 0.525,
+          "risk": 0.5238095238095238
+        },
+        {
+          "coverage": 0.55,
+          "risk": 0.5454545454545454
+        },
+        {
+          "coverage": 0.575,
+          "risk": 0.5217391304347826
+        },
+        {
+          "coverage": 0.6,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.625,
+          "risk": 0.52
+        },
+        {
+          "coverage": 0.65,
+          "risk": 0.5
+        },
+        {
+          "coverage": 0.675,
+          "risk": 0.5185185185185185
+        },
+        {
+          "coverage": 0.7,
+          "risk": 0.5357142857142857
+        },
+        {
+          "coverage": 0.725,
+          "risk": 0.5517241379310345
+        },
+        {
+          "coverage": 0.75,
+          "risk": 0.5333333333333333
+        },
+        {
+          "coverage": 0.775,
+          "risk": 0.5483870967741935
+        },
+        {
+          "coverage": 0.8,
+          "risk": 0.53125
+        },
+        {
+          "coverage": 0.825,
+          "risk": 0.5454545454545454
+        },
+        {
+          "coverage": 0.85,
+          "risk": 0.5588235294117647
+        },
+        {
+          "coverage": 0.875,
+          "risk": 0.5714285714285714
+        },
+        {
+          "coverage": 0.9,
+          "risk": 0.5833333333333334
+        },
+        {
+          "coverage": 0.925,
+          "risk": 0.5945945945945946
+        },
+        {
+          "coverage": 0.95,
+          "risk": 0.6052631578947368
+        },
+        {
+          "coverage": 0.975,
+          "risk": 0.6153846153846154
+        },
+        {
+          "coverage": 1.0,
+          "risk": 0.625
+        }
+      ],
+      "coverage": 0.0,
+      "accepted_error_rate": null,
+      "n": 40,
+      "error_positive_count": 25,
+      "single_class": false,
+      "aug_official_101_points": 0.5143344097301111,
+      "single_stage_raw_diagnostic": {
+        "auroc": 0.7386666666666667,
+        "auprc_average_precision": 0.8135969943278476,
+        "aurc_discrete_mean": 0.45171293595133033
+      },
+      "green_mean": 0.4583333333333333,
+      "generated_candidates": 840,
+      "generated_effective_tokens": 15883,
+      "generate_attempts": 840,
+      "nli_actual_calls": 3342,
+      "real_latency_mean_ms": 44891.108620143496,
+      "real_latency_median_ms": 41708.72726012021,
+      "real_latency_total_ms": 1795644.3448057398,
+      "generation_total_ms": 1607431.967115961,
+      "perturbation_total_ms": 29791.008109226823,
+      "image_prepare_total_ms": 544.221137650311,
+      "nli_stage_total_ms": 154539.95020873845,
+      "nli_forward_total_ms": 153225.86109861732,
+      "scoring_and_route_total_ms": 13.895443640649319,
+      "medgemma_peak_allocated_mib": 8323.93896484375,
+      "medgemma_peak_reserved_mib": 9560.0,
+      "nli_peak_allocated_mib": 3497.45703125,
+      "nli_peak_reserved_mib": 3630.0,
+      "warmup_generated_candidates": 6,
+      "warmup_nli_forwards": 2,
+      "worker_loop_total_ms_including_audit_writes": 1796147.834203206,
+      "failures": 0,
+      "answer_label_reuse": "Verified identical question+primary-answer SHA256 for every condition",
+      "stage_counts": {
+        "1": 0,
+        "2": 0,
+        "3": 40
+      },
+      "startup_metrics": [
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 5519.249187782407,
+          "nli_load_ms": 4740.4012912884355,
+          "warmup_ms": 7922.788385301828,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        },
+        {
+          "gpu_model": "NVIDIA GeForce RTX 4070 Ti SUPER",
+          "medgemma_load_ms": 6389.959371648729,
+          "nli_load_ms": 5309.136359021068,
+          "warmup_ms": 7379.478710703552,
+          "medgemma_load_peak_allocated_mib": 9482.0634765625,
+          "nli_load_peak_allocated_mib": 3384.48291015625
+        }
+      ]
+    }
+  },
+  "green_parse_warnings": [],
+  "R0_R1_equivalence": "All candidates, IDs, scores and routing actions match exactly",
+  "paired_measured_speed_ratio": {
+    "B0/B1": 1.9995604492726846,
+    "B0/R0": 0.8345734925340555,
+    "R0/R1": 1.0539920612353224,
+    "R1/R2": 0.9904208476517835
+  },
+  "limitations": [
+    "Single seed; small internal test; GREEN is an imperfect error proxy",
+    "Paired per-image GPU assignment; concurrent workers and co-resident idle allocations disclosed",
+    "Empirical validation calibration has no clinical risk guarantee"
+  ],
+  "latency_boundary": "Image load through scoring/routing; excludes model load, warmup and audit JSON serialization/writes; worker-loop totals include audit writes",
+  "validation_images": 30,
+  "calibration_sha256": "69bb343466d58c9f1ce655149099bba2d7d46e0351fc06df91b7859004bbeb38",
+  "evidence_zip_sha256": "96958b83edce79e8c031c7125147a9527cf7b94a72c6a8ec36f0b28b6c29db1d",
+  "calibration_thresholds": {
+    "1": null,
+    "2": null,
+    "3": null
+  },
+  "source_fingerprint": "2cd0f7e52a3c08641fff4f61d0e77f50ba9bd08002bf4d74b695340c5915f311"
+}

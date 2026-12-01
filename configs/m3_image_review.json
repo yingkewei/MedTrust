@@ -1,0 +1,594 @@
+{
+  "schema": "medtrust.m3.image-review.v1",
+  "reviewer": "Codex visual inspection; non-clinical metadata review, not a medical expert",
+  "human_verified": false,
+  "test_answers_read": false,
+  "modalities": [
+    {
+      "image_rgb_sha256": "014f5ad5d7f3820dc2330157de939aa4eaa248c030acb5c990c69dcba6ace9d3",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "02a63fd830ccd91a94a7a5fad08dff2342f47f81fb512480c2ba0af9cc074aae",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "037706eb9770ff2582155ae3e1b423040e5933860afe7d02c8a9cea61ee3dcd6",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "04d0df44dd1c5504acdcff7a9559f29f3f42ee9bcc779704f8e405ae288cef8c",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "075e325a20703611012305cffd58b70d1c7fc8e0e98f35d25f6b5fe5e7d491af",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "0da745f49ec871eb08997ecad085eb74f10a24e051140167cefdebfc2eee6105",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "0e01a95885737cc91ce483561fb3894147e780efcd016991bee61a92f0070004",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "10c73ec00f52292ec44e7884ddd0a0279eb87128b53137d389275af4f430490f",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "114e17efb94f0065f199d7df8ff096569051c03c693d8a4e9a133e06a0018a96",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "1182d2e0e2651dfffa9cbe70b21855dd4ca707eee4c7a4f51f005650b6def401",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "1294e9a8ac68101d3be748860930460d21ed808eaa7dfe99ada5971efbb163cf",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "14b6d5a7c1b5ff9baae6e7cf236327b11441f2cc076f15915d409b6e4426a99f",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "151ab136d77ff5d7e83dc51f9488cc28277c84ff4845566e09665f33d16473c0",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "1520f1a31f166e650275ffa12306350b725d471484c258a8c4e98bcec5c49121",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "1b32a91d4d528f4cfd7895cc0ceae1ba6e277e6382b9f0d77e2b65a39acd2e8d",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "1b52f64045bbc0c3d214d0d342af7d7aa6fa72b9f3d06100e891ff62fd196158",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "1f34ab044053aed3cde234982dc16914e7df1332ad2a5cf38bb12b07e4dd3ac9",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "1f4ff9dd1aff210af6c307b4cfe7e4a1a3527742956e74a7b1e1b5a7069b7c33",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "1fd24f0db5202001fcf07b500e1dc88d63a3d35a63117fdd056c5dde6e87ab54",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "2230b94c783fcf4b6af53bb644a4d28778b195a1ca900112b29500e52e42cfa5",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-0.png"
+    },
+    {
+      "image_rgb_sha256": "2598bdd00fe1acb5f207d1a2a143f9fb67567faf7a1dbd896905b8633df80499",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "28d6eaa089f20074a61e54a15b09c9a76d5bfa26262851ec183bddd21d025e9b",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "2c75caffdf75935564688c3655059d1c4a71fb1d0d6c72e567b9f763b153e6a4",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "2d52f2b2ac8af1845066273b9c4849a2d360ee843dc53b8158a85c9e0c07ec50",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "2e0ab0dd063f79585c71f07b83f77898d8476a92ce1868505ab07d188c3ebb15",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "300a22eac00aba8d3d154885b64e6b4fe9551079eaab95c1bd135c04c262ad2a",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "3765e3a618b9292e18369e275566f690501d572a3015a29609fd419eed74c396",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "38507b54e0e0c4876fbb9a6e0da80357dd9836bd87dd616fc76fefeadda85c6f",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "3932a984f2e4dd9f3b902ccf16d273aaa720fdf32cce2f2ca88a1601f84808ff",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "3e660573ee234165da13311469ddff159c7ffb75748801bfadb5291f3f0179bd",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "3e9e3b147c69976d7f0ea17e633c164affe90973c23cfdd563d17ddbb095eb29",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "3f68b518038fc4a9213472ac69f4cf8a31b77fc5593a75fe119b1236e822b33b",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "3f7cde5d5b020bf58909132f0c8b48f4267caed9a8053270e6b96578ff4a4688",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "446dae3d147b03d3167232e0ef6efb3112d6f3b38a8be2847da08e16ccd67a77",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "468e29c9ba538591c86187a5326a41b32c2fecd62e6f769ac83a8a3448837b12",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "4925c976c211349227536cd67c18e171af80f9a4b89d18de4b9943cd2e14afed",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "4a747c8a2d45d6375b72c39c43a326606f28c5bce0b1e3986940df0ac68f1cac",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "51180953304f4bd074acb8e8e5e49322a6d1f0aa72de7e56b5d79ea0a3a0d3f4",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "5598cdf7c5911c396b54a0173e7e4a38cc6a7f420320cc2cf99281729aec6630",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "58d532581995f092d5daa857187af3c7a203424c479576a478484009b6bef219",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-1.png"
+    },
+    {
+      "image_rgb_sha256": "5a3abc6db919ea75fe21645566aa4a810ca7eb0a985f1fb777a8b838411e5161",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "5bb6c3e9fd43723a155f7a9ca2541d99f2b3666b4dffea4d5e6f06e38e52209a",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "5bc366947da993804284b0a4a85694d0d2883bd544294dc2b14817d8ebb3c638",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "618a457fc1d05247b99d86b52fb65cb8069f9d9e30aed632aeb78dad4f87fae5",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "640bf6dbde7892a702a828535824350f53aee195c1254ad711c74a916b7b4e5a",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "64d1264de48e343d974f8cf9d892ea21125317ddb51b63350739ed4cf4b701b7",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "6a004c69dace3d897457356ad4743d9ff1929f2ef2a4a222f9b1bf13645c4e0a",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "6e8554ca858e0e2dd2d8b000d9da03ea7b19cbe5d09b9bbe16f6f595b9baf6a2",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "6f52e62715f6988a988e4d18777c00fd803edd5c4c5493ea4f736182a8eb73bb",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "70d58d2f1a6c13c140288ab507ac81a9b5282fbfdf8562869ef854104af1f267",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "71ebb6c4ab46c61f8b8c1c077f743c83f7e8f9af85caf552181849008fd20859",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "81e1413a82c636746d73a778ea36cc0a7c665faa24a7dd5699d4821248d1a7dd",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "86c6560fec4c22976b77d5a0cc9d406ea51e1542fcaf889d409f6a2fd9599d99",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "89a3798d4fc443a4d1b6d27c8b9f8692c461fdfe331ed516fc4fbccaa1334b5c",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "903f74a868b94662a80d148805ddee01cca7d32f157f28ef673a7f67db7b593c",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "95560802d2773f53de9fe3bf4fe7b943de145ae8f87401d99a6db013e1ce0055",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "9674b039d8922e668d377dd9c7d252e2e2961eba515690a648d3b50138ceaf1f",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "9b9e4fd98fb378b36e263ccf1e8d64b72f267b839a98d8ff0ee8d3348278b6ef",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "9bbbf3872d9b936f328d3553060b26aec4c89c8935b656a43f37d14491028ea5",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "9e50932dea55a8a2c202f08b5fde0d6de848bba5d6fa51ffb1d7b170c516a52f",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-2.png"
+    },
+    {
+      "image_rgb_sha256": "a32fd339ca510c6aa6c78e2157d7701db95ffad66d1ec213caeb365c9bc9ef1a",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "a50c4377fff74a7d4a7816ab9c36f4aeff418f61135446756d1754e73fab10f2",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "ab544bff2a69c27165a5fdbfff8db3315b3cd07361cd3d3a48110b12499a187d",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "ad272a486cee8def4da710198b66487f4be373e3986301d52d8ffa3d7d0b7a1b",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "b0f3a9c13a9e7980594bf850389e8c6f0ad6d6e9ad1767c3cdff6d1b1a6c1818",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "b296f31222e470afb3476152374c666439672592db7f720e09d6016fe7fd68e8",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "b5c4970408a1995a21f51c85d704cc50b461f13d380a0a885afb913a10c54dd1",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "b9b559c176d5d292f49870f44ae761c4af148dcd1870e72a1277674f4da02314",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "ba6244ed5a25cbe104b233eff6b3506e2a8aa3f22f005b111db06052aa7ad4b4",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "bd46d70d659efa946dde966bef04b991ce633573e05cc7b8ec697999c62927f5",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "bd877d96e95f80e5e3d3477189a3967760e887d4bc636ec5d0288963ebd368f3",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "bf1b31ff224293fe60f0cf558d67867449e7abcd115804fb76df869f9fabd973",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "c457864c39fc902644ea6ab3dade817f0dcbd8e43511de828af09853a9b1b83e",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "c74f8d354afc6bc8b898dd44d66b98cd93dfc1e82cffcbd25adc94213c313729",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "c97bb9e6e4e08ec9dc35bbefe8421863ece33cc677714fa35699149ddbfbb262",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "ccf26de03a6e086d9ef8567a00beadbdfe3e1a8d01a74d184bda6a08c6b7d639",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "cd427497f0150b7fdaa91f98b53ef8ba0e1f245646cebd11b4ddc765a12e526c",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "d02b046bdd9d71ef7ef478f0822b4c3a4f753b94c21db3d33dd71589ed19a213",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "d25eb0829825832f47154a17d5382839a38167132f0fec978930a8df891571c9",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "d2c63532eb8da0478d1cf57c077c024b9b755bef46be74a72ec8819b308a6340",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-3.png"
+    },
+    {
+      "image_rgb_sha256": "d39b66e1602b49231d9e810f774600fa304f49bc31c5592409b61b6847cdba27",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "d8c22f1803dc9357d06c3ac78695e0f79aa362041b21961c40adc412d344cfa4",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "dbc921c52bf95e7e7d3dd10c3917a825ad30d2b9c87165fa8b8fe590330faf0c",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "dd3d718caa62c99db79ff5ab9844051ecfdef6b1e553d51a3d9e3674e3124856",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "deab0ee021ef8bc1c08b25dda6f65fd67ebb3b1126974889fb13226364a68562",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "e2290864fe7165aa4d4738362b54190b44b85faddb56110ebeb6d423e6fe68b3",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "e2a41f32eaefd15507aa05d4fa2549826e2deb7e395440b8182a1db2a4784ff9",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "ef57a25e7c68bc8e713006089de6944c2b234efb6f218d8edb2f75d2c9f1e491",
+      "modality": "XRAY",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "f8279877ddefde0af38ee31a72f6bfb34be25b5dd6430bc6b785cc9cfe609f15",
+      "modality": "MRI",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "f93b581caa430af1fa1c2fde46415ae5d07dcbafd7c7afa25bd8d37ba674f429",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    },
+    {
+      "image_rgb_sha256": "fcdfac41a01072fffe5bc28f63e6c8eb77e23f327c2e07544105e30e350af0b0",
+      "modality": "CT",
+      "review_status": "visual_inference_non_expert",
+      "source_page": "modalities-4.png"
+    }
+  ],
+  "flagged_pair_review": [
+    {
+      "pair_index": 0,
+      "decision": "visually_distinct_projection",
+      "same_patient": "unknown",
+      "basis": "different anatomical contours, positioning and acquisition markers; not pixel-near-duplicate"
+    },
+    {
+      "pair_index": 1,
+      "decision": "visually_distinct_projection",
+      "same_patient": "unknown",
+      "basis": "different anatomical contours, positioning and acquisition markers; not pixel-near-duplicate"
+    },
+    {
+      "pair_index": 2,
+      "decision": "visually_distinct_projection",
+      "same_patient": "unknown",
+      "basis": "different anatomical contours, positioning and acquisition markers; not pixel-near-duplicate"
+    },
+    {
+      "pair_index": 3,
+      "decision": "visually_distinct_projection",
+      "same_patient": "unknown",
+      "basis": "different anatomical contours, positioning and acquisition markers; not pixel-near-duplicate"
+    }
+  ],
+  "additional_related_candidates": [
+    {
+      "first": "1294e9a8ac68101d3be748860930460d21ed808eaa7dfe99ada5971efbb163cf",
+      "second": "3e9e3b147c69976d7f0ea17e633c164affe90973c23cfdd563d17ddbb095eb29",
+      "decision": "quarantine_non_development_image",
+      "basis": "visually similar T2 brain images; possible same case/adjacent image, cannot establish independence",
+      "same_patient": "unverified"
+    }
+  ],
+  "limitations": [
+    "Visual modality inference is not original acquisition metadata",
+    "No patient identifiers; image-disjoint does not prove patient-disjoint",
+    "No medical answer correctness or clinical expert review performed"
+  ]
+}

@@ -2,7 +2,9 @@
 
 核查日期：2026-11-29（Asia/Shanghai）。项目起点：`838a86c3c2815af2d08c1f3b20fe835528f8b8e3`。
 
-2026-11-30运行更新：固定版本MedGemma BF16、NLI FP32和GREEN FP16已完成真实GPU验证；20例SE/VASE/RadFlag开发基线及GREEN全部通过，模型/数据revision未更换。四种batch full/stream token与概率对照通过，真实保存候选与原始评分块20例最大差0。具体指标、参数与边界见M2_GPU_RESULTS.md；本文件下文保留早期核查时的未运行状态作为历史记录，以最新结果报告为准。
+2026-11-30运行更新：固定版本MedGemma BF16、NLI FP32和GREEN FP16已完成真实GPU验证；20例SE/VASE/RadFlag开发基线及GREEN全部通过，模型/数据revision未更换。四种batch full/stream token与概率对照通过，真实保存候选与原始评分块20例最大差0。具体M2指标见M2_GPU_RESULTS.md；本文件下文保留有日期的早期核查记录，以最新实施状态和结果报告为准。
+
+2026-12-01 M3更新：所有上游、模型、数据版本及精度保持不变。新增cluster_function只加载经原有逐文件SHA核验的get_semantic_ids原函数，函数体未修改，未引入并查集或OpenAI导入。独立routing模块缓存有向NLI关系，仍对每个前缀重新运行原聚类。真实补充4个此前日志缺失的有向判断，三个预算各20例重放完成；两例渐进生成与无缓存原函数对照通过。完整预算M2重放最大数值差3.0414e-7，来自独立float64评分；原fixed.py未改。数据20/30/41仍是未审阅proposal，非正式划分。见M3_RESULTS.md。
 
 本文件区分源码事实、实施决策与未验证条件。固定源码不等于已复现；M0核查时未运行任何基础模型、NLI或GREEN，M1真实运行证据另见IMPLEMENTATION_STATUS。`external/` 下源码仅作本地核查，未修改、未复制进 `src/`、不进入公开提交。
 
@@ -60,8 +62,8 @@ GREEN `setup.py` 声明：Python >=3.9,<3.13；torch >=2.4,<2.6；torchvision >=
 | 对象 | ID / 来源 | revision / 已核查状态 |
 |---|---|---|
 | MedGemma | `google/medgemma-4b-it` | M1经官方API锁定 `290cda5eeccbee130f987c4ad74a59ae6f196408`；用户确认条款与下载，官方认证通过。服务器已经官方CDN取得完整权重及tokenizer，并验证官方SHA256；独立Python3.11环境、真实CUDA/BF16算子和单图VQA首调用/重复调用均通过，指标见实施状态。[模型条款](https://huggingface.co/google/medgemma-4b-it)独立于代码许可 |
-| NLI | `microsoft/deberta-v2-xlarge-mnli` | M2官方API锁定`2b65bccdedcead4bc685988bcc30153d4922a789`，模型卡MIT，无访问门禁，label 0/1/2为CONTRADICTION/NEUTRAL/ENTAILMENT。完整权重与spm已下载、官方SHA256通过，真实本地tokenizer检查通过；NLI模型forward未运行 |
-| GREEN | 官方canonical `StanfordAIMI/GREEN-RadLlama2-7b` | M2锁定`832389d56bbd45a36bbd61dfa4f0be76e99f1dad`，模型卡llama2、base_model StanfordAIMI/RadLLaMA-7b；用户确认条款及下载。完整权重/tokenizer官方SHA256通过，独立环境安装和pip check通过；未替换其他GREEN模型，模型forward未运行 |
+| NLI | `microsoft/deberta-v2-xlarge-mnli` | M2官方API锁定`2b65bccdedcead4bc685988bcc30153d4922a789`，模型卡MIT，无访问门禁，label 0/1/2为CONTRADICTION/NEUTRAL/ENTAILMENT。完整权重与spm已下载、官方SHA256通过，真实本地tokenizer检查通过；M2及M3已完成真实FP32 forward、原始聚类对照和有向缓存等效性检查 |
+| GREEN | 官方canonical `StanfordAIMI/GREEN-RadLlama2-7b` | M2锁定`832389d56bbd45a36bbd61dfa4f0be76e99f1dad`，模型卡llama2、base_model StanfordAIMI/RadLLaMA-7b；用户确认条款及下载。完整权重/tokenizer官方SHA256通过，独立环境安装和pip check通过；未替换其他GREEN模型，M2及M3已完成真实FP16离线forward；GREEN仍仅为代理评估器 |
 | VQA-RAD HF镜像 | `flaviagiammarino/vqa-rad` | M2锁定`bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9`，CC0-1.0；两个parquet共34,496,718 bytes，已下载并核对官方SHA256。实际审计1793/451行、313/203张独立图像，跨split相同图像202张。训练部分排除test图像后91张具有开放式问题；固定20张开发图像，与test精确RGB哈希交集0。不声称与原始OSF归档字节一致 |
 | SLAKE / GEMeX / LLaVA-Med | 原规划链接 | 本轮未核查源码、许可或下载；P1/P2 候选，不阻塞 M0 |
 
@@ -74,7 +76,7 @@ GREEN `setup.py` 声明：Python >=3.9,<3.13；torch >=2.4,<2.6；torchvision >=
 1. 先建立无 GPU 依赖的契约和诊断工具；不把测试夹具变成默认模拟模型。
 2. M1 复用 `AutoModelForImageTextToText`、`AutoProcessor.apply_chat_template` 和 continuation slicing；固定旧 MedGemma 4B 模型，模型/processor revision 一致。
 3. M2 优先复用 VASE 的 NLI 聚类、长度归一化 SE 和 VASE 分布计算；配置/间接导入修补与算法变化分别记录，等效性通过同输入、同 token/logprob 的对照证明。
-4. M3 才实现两阶段动态预算，原图/扰动候选预算分别计数，所有额外调用计入成本；阈值仅用验证集。
+4. M3按最新用户要求研究三阶段累计预算2/0、5/5、10/10，分别管理原图/扰动候选并复用前序结果；所有额外调用计入成本，阈值仅用独立验证集。早期“两阶段”草案由M3_DESIGN.md取代。
 5. M4 才集成本地 Gradio；M5 再做局部敏感性。当前未声称算法新颖性或可靠性增益。
 
 ## M2官方文件校验元数据（2026-11-30）
@@ -95,3 +97,9 @@ GREEN `setup.py` 声明：Python >=3.9,<3.13；torch >=2.4,<2.6；torchvision >=
 GREEN三片权重共13,476,865,048 bytes。该模型包含自定义tokenization_chexagent.py，按固定Git blob校验后仅保存在私有快照；已检查其tokenizer初始化、导入及网络/文件调用点。GREEN包原实现需要trust_remote_code以使用这个tokenizer，离线runner固定本地目录和HF_MODULES_CACHE，检查完整manifest，不从浮动仓库执行代码。图像URL可视化函数不用于本项目的纯文本GREEN输入。
 
 实际适配文件清单与改动理由见`M2_UPSTREAM_ADAPTATIONS.md`；开发集隔离、固定预算、指标定义及尚未执行的GPU命令见`M2_EXPERIMENT_PROTOCOL.md`。CPU合成夹具只能证明数学/采样接口，不替代真实MedGemma、NLI或GREEN验收。
+
+## M3完整内部实验更新（2026-12-01）
+
+版本、权重、精度均保持M2。20例前缀补缺后，30例独立验证和40例六条件真实在线实验/离线GREEN已完成；原始固定评分文件未改。40例固定batch1与动态满预算候选/聚类完全相同，float32/float64最大风险差2.3097e-7；R0/R1的候选/语义ID/分数/路由逐项一致。NLI调用5934→3342，主运行wall time46.86→44.46秒，但仍慢于固定batch1/5，不能称动态预算已提速。PAV在验证风险结点与sklearn1.5.2最大差0；结点间阶梯映射是本项目冻结选择。
+
+正式冻结为开发20/验证30/内部40，保守隔离1张可能相关MRI；患者级独立性未建立。三个接受阈值均为None，R2覆盖0且接受错误率N/A。主结果、顺序复查、真实失败和边界见M3_FAIR_RESULTS.md；没有官方test全量新成绩或人工专家答案验证。

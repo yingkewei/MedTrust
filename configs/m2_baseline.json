@@ -1,5 +1,6 @@
 {
-  "status": "preparation_not_gpu_validated",
+  "status": "gpu_development_baseline_validated",
+  "accepted_commit": "c1f926c115e2fe0d19617d36ad9aa2de66b3a661",
   "upstream_commit": "1e821a5d45d2d37d673e2055b3a6ed71d07815b8",
   "medgemma_revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
   "nli_revision": "2b65bccdedcead4bc685988bcc30153d4922a789",

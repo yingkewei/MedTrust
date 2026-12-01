@@ -1,0 +1,7 @@
+# Preserve source fingerprints across Windows workspaces and Linux deployment.
+src/**/*.py text eol=lf
+scripts/*.py text eol=lf
+configs/m3_experiment.json text eol=lf
+configs/m3_calibration.json text eol=lf
+# Frozen review metadata was hashed with CRLF; preserve its exact original bytes.
+configs/m3_image_review.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

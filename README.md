@@ -4,9 +4,9 @@
 
 Trustworthy Medical Image Analysis System Based on Multimodal Large Language Models and Visual Evidence Verification
 
-> 项目状态：M0 工程基础和 M1 真实 MedGemma 单图推理已通过（已发布至61a211f）。固定版本 4B 模型在 RTX 4070 Ti SUPER 上以 BF16、batch_size=1 完成 CC0 胸片问答的首调用与重复调用；当时23项CPU测试和真实CUDA/BF16运算测试通过。配置、耗时、显存和局限见 [实施状态](docs/IMPLEMENTATION_STATUS.md)。动态策略和UI尚未实现；单样本运行不代表医学准确率。
+> 项目状态（2026-12-01）：M0、M1、M2已验收，最新已发布提交为c1f926c。固定MedGemma-4B-IT以BF16运行，模型/数据版本保持不变。最新测试、进度与未完成项见[实施状态](docs/IMPLEMENTATION_STATUS.md)。
 >
-> M2真实开发基线已通过：四组batch的full/stream配对检查、20例完整21候选SE/VASE/RadFlag与GREEN评估完成。原始split有202张共享图像，本轮20张训练开发图像与test精确分离。结果、代价与局限见[GPU结果报告](docs/M2_GPU_RESULTS.md)；这不是论文最终测试成绩。动态策略和UI仍未实现。
+> M2真实开发基线已通过，见[M2报告](docs/M2_GPU_RESULTS.md)。M3本轮已完成源码完整性修复、20/30/40数据冻结、30例独立校准及40例六条件真实内部实验，见[M3完整报告](docs/M3_FAIR_RESULTS.md)。当前校准规则未获得接受阈值，动态条件均运行完整预算；缓存减少NLI调用，整体时延收益较小，batch5固定基线更快。未证实动态预算或医学可靠性改善。M3首轮实现与内部评估完成，算法优化未结项；UI未实施。
 >
 > 仅用于科研、教学和公开基准评测；不用于临床诊断、治疗决策或真实患者管理。不要上传真实患者数据。
 
@@ -64,6 +64,9 @@ python scripts/check_environment.py --output outputs/environment/check.json
 - [实施状态、测试和阻塞项](docs/IMPLEMENTATION_STATUS.md)
 - [固定上游版本与真实代码发现](docs/UPSTREAM_LOCK.md)
 - [环境检查和实际部署方案](docs/ENVIRONMENT_AND_DEPLOYMENT.md)
+- [RA-VASE设计](docs/M3_DESIGN.md)、[独立验证与公平实验协议](docs/M3_EXPERIMENT_PROTOCOL.md)
+- [冻结协议与复现](docs/M3_FROZEN_PROTOCOL.md)、[六条件真实结果](docs/M3_FAIR_RESULTS.md)、[完整指标JSON](docs/m3_metrics.json)
+- [冻结校准表](configs/m3_calibration.json)（三个接受阈值为None，不是可可靠接受答案的配置）
 
 ## 公开仓库声明
 

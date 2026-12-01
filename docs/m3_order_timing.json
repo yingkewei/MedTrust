@@ -1,0 +1,59 @@
+{
+  "scope": "4-image reversed-condition timing diagnostic; no model or threshold changes; not another independent test cohort",
+  "conditions": {
+    "R1": {
+      "n": 4,
+      "main_subset_mean_s": 35.94215954723768,
+      "reverse_mean_s": 38.13299279008061,
+      "main_generation_mean_s": 31.937705721938983,
+      "reverse_generation_mean_s": 33.79671732895076,
+      "same_candidates": true,
+      "same_semantic_ids": true,
+      "nli_actual_calls": 285
+    },
+    "R0": {
+      "n": 4,
+      "main_subset_mean_s": 38.97916204831563,
+      "reverse_mean_s": 39.507615831447765,
+      "main_generation_mean_s": 31.986484634224325,
+      "reverse_generation_mean_s": 32.26010949164629,
+      "same_candidates": true,
+      "same_semantic_ids": true,
+      "nli_actual_calls": 550
+    },
+    "B1": {
+      "n": 4,
+      "main_subset_mean_s": 15.927406425355002,
+      "reverse_mean_s": 18.895508512854576,
+      "main_generation_mean_s": 10.461892549414188,
+      "reverse_generation_mean_s": 13.254693256691098,
+      "same_candidates": true,
+      "same_semantic_ids": true,
+      "nli_actual_calls": 408
+    },
+    "B0": {
+      "n": 4,
+      "main_subset_mean_s": 31.757540145656094,
+      "reverse_mean_s": 37.69996446673758,
+      "main_generation_mean_s": 26.89704826497473,
+      "reverse_generation_mean_s": 32.39788534143008,
+      "same_candidates": true,
+      "same_semantic_ids": true,
+      "nli_actual_calls": 386
+    }
+  },
+  "reverse_R0_R1_time_ratio": 1.0360481289505483,
+  "main_subset_R0_R1_time_ratio": 1.084496940065232,
+  "reverse_B0_B1_time_ratio": 1.9951812591384017,
+  "limitation": "Only four cases; order reversed, not randomized; GREEN ran concurrently on another GPU for part of this check; timing variation cannot be eliminated",
+  "evidence_zip_sha256": "d55a88da14decc6ccd3eafbf06b92448c67f7cf2755b3b236cf9f88a20009864",
+  "new_order": [
+    "R1",
+    "R0",
+    "B1",
+    "B0"
+  ],
+  "additional_online_candidates": 336,
+  "additional_warmup_candidates": 12,
+  "not_an_independent_cohort": true
+}

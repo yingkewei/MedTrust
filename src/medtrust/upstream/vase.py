@@ -64,6 +64,13 @@ class VaseSource:
         self._execute(assignments,ns,main)
         return ns
 
+    def cluster_function(self):
+        """Exact original clustering without importing torch/OpenAI for CPU replay."""
+        name='SeEntLib/uncertainty/uncertainty_measures/semantic_entropy.py'
+        namespace={}
+        self._execute(self._definitions(name,{'get_semantic_ids'}),namespace,name)
+        return namespace['get_semantic_ids']
+
     def metrics(self):
         import numpy as np
         from sklearn.metrics import auc

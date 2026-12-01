@@ -126,4 +126,25 @@ CPU检查中CUDA可见数固定0。已验证上游数学/采样接口夹具、NL
 
 当前文档中的服务器用户名、内部挂载路径和个人Windows Python路径改用环境变量；真实值保留在gitignored配置。没有重写Git历史，旧提交中的路径不会因此消失。原始机器报告、认证缓存、权重、图像和原始回答继续排除在Git之外。
 
-本轮不开发GREEN、Gradio、RAG、Agent、局部扰动或动态路由。后续VASE预算分别管理1条主回答、10条原图候选、10条扰动候选及调用成本，不将21条生成误记为10条。
+以上段落保留M2准备期的环境记录。M3沿用这些独立环境与固定模型，不增加依赖，实际动态预算和校准进度见IMPLEMENTATION_STATUS.md；Gradio、RAG、Agent及局部视觉扩展仍未实施。
+
+## M3运行时缓存与设备
+
+用户部署配置中的MEDTRUST_ROOT、MEDTRUST_ENV_ROOT必须位于MEDTRUST_ALLOWED_ROOT。运行模型前采用下列进程级环境，所有目录均为已批准项目中的路径；不需要激活或修改Conda base：
+
+```bash
+export HF_HOME="$MEDTRUST_ROOT/.cache/huggingface"
+export HF_MODULES_CACHE="$HF_HOME/modules"
+export XDG_CACHE_HOME="$MEDTRUST_ROOT/.cache/xdg"
+export XDG_CONFIG_HOME="$MEDTRUST_ROOT/.config"
+export TORCH_HOME="$MEDTRUST_ROOT/.cache/torch"
+export CUDA_CACHE_PATH="$MEDTRUST_ROOT/.cache/cuda"
+export TRITON_CACHE_DIR="$MEDTRUST_ROOT/.cache/triton"
+export MPLCONFIGDIR="$MEDTRUST_ROOT/.cache/matplotlib"
+export TMPDIR="$MEDTRUST_ROOT/.tmp"
+export HF_ENDPOINT=https://huggingface.co
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+```
+
+在线主进程仅显式暴露MedGemma和NLI所用两张卡；GREEN用独立环境、只暴露一张充分空闲4070。不把模型加载峰值、allocated峰值或计算利用率0单独当作容量保证；首次M3 GREEN在常驻占用下真实OOM，记录保留。占用释放后恢复默认15360MiB预检继续，模型精度与输出长度未改变。冻结复现和实际条件见M3_FROZEN_PROTOCOL.md。

@@ -2,7 +2,7 @@
 
 ## 先读什么
 
-开始任何开发前，按顺序阅读 README.md、docs/01_PROJECT.md、docs/02_UPSTREAM.md、docs/03_ARCHITECTURE.md、docs/04_EXTENSIONS.md、docs/05_EVALUATION.md、docs/06_FEASIBILITY.md、docs/07_ROADMAP.md、docs/08_CODEX_START.md、THIRD_PARTY_NOTICES.md，再核对 docs/IMPLEMENTATION_STATUS.md、docs/UPSTREAM_LOCK.md 和实际代码。M0/M1及M2真实20例开发基线已通过；M2实际GPU对照、指标和局限见docs/M2_GPU_RESULTS.md，不能把小开发集结果当最终测试或医学正确率。M3及以后尚未实现，本轮成果未经用户确认不得推送。
+开始任何开发前，按顺序阅读 README.md、docs/01_PROJECT.md、docs/02_UPSTREAM.md、docs/03_ARCHITECTURE.md、docs/04_EXTENSIONS.md、docs/05_EVALUATION.md、docs/06_FEASIBILITY.md、docs/07_ROADMAP.md、docs/08_CODEX_START.md、THIRD_PARTY_NOTICES.md，再核对 docs/IMPLEMENTATION_STATUS.md、docs/UPSTREAM_LOCK.md 和实际代码。M0/M1及M2真实20例开发基线已通过；M2结果见docs/M2_GPU_RESULTS.md。M3已完成20/30/40冻结、独立验证校准及40例六条件真实内部实验，见docs/M3_FAIR_RESULTS.md；三个接受阈值均为None，未证实动态候选节省，不能把全拒答称为可靠性改善。首轮两例技术记录在docs/M3_RESULTS.md，人工医学答案核对及官方test新全量评估未完成。M4及以后未实施，本轮成果未经用户确认不得推送。
 
 ## 工作准则
 
