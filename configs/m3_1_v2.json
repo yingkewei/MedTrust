@@ -1,0 +1,21 @@
+{
+  "schema": "medtrust.m3.1.proposal.v2",
+  "status": "offline_design_not_gpu_validated_not_frozen",
+  "seeds": [42, 20261201, 20261202],
+  "generation_stages": [[5, 5], [10, 10]],
+  "feature_probe": [2, 2],
+  "auxiliary_batch_size": 5,
+  "score_mode": "stream",
+  "sampling": {"primary_temperature": 0.1, "auxiliary_temperature": 1.0, "top_p": 0.9, "max_new_tokens": 200, "top_k": 50},
+  "seed_schedule": "m3.1 sample/group/chunk_start/chunk_size; primary independent; image seed per perturbed index",
+  "models": {"medgemma": "290cda5eeccbee130f987c4ad74a59ae6f196408", "nli": "2b65bccdedcead4bc685988bcc30153d4922a789", "green": "832389d56bbd45a36bbd61dfa4f0be76e99f1dad", "precision": ["bfloat16", "float32", "float16"]},
+  "upstream": "1e821a5d45d2d37d673e2055b3a6ed71d07815b8",
+  "alignment": "previous/current likelihood mass projected into current-subset upstream partition; record old pair flips",
+  "budget_rule": null,
+  "exploratory_rule_grid": {"js_original_and_perturbed": [0.0, 0.02, 0.05], "absolute_risk_delta": [0.0, 0.05, 0.1], "support_delta": [0.0, 0.2], "logprob_delta": [0.1], "max_pair_flip_fraction": [0.0]},
+  "answer_policy": {"calibration": null, "max_error_proxy": 0.2, "min_accepted": 10, "uncalibrated_action": "unverified", "stop_is_accept": false},
+  "tuning_splits": ["development", "validation"],
+  "reported_internal40": "retrospective_only_excluded_from_rule_selection",
+  "prospective_test": "official_test_image_audit_and_protocol_freeze_required",
+  "timing": "real_online_required; saved_prefix_replay_not_latency"
+}
