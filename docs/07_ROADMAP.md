@@ -1,6 +1,8 @@
 # 07 开发任务与里程碑
 
-状态（2026-11-29）：M0工程基础与M1的真实适配器、合法开发样本、单图smoke已通过；固定MedGemma 4B/BF16/batch1在RTX4070 Ti SUPER完成真实首调用和重复调用。M2及以后未实施。详细配置、真实测试和局限见 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)。每个里程碑完成后更新该文件，记录commit或未提交状态、真实测试、未通过原因。任务编号便于Codex单独执行。
+2026-11-30追加：M2真实开发基线已验收，完成四组GPU采样对照、20例固定21候选/NLI/SE/VASE/RadFlag及GREEN离线指标。见M2_GPU_RESULTS.md。M3及以后未实施；下述旧状态为先前离线准备记录。
+
+状态（2026-11-30）：M0工程基础与M1真实单图smoke已通过。M2下载、独立GREEN环境、20张图像分离开发样本和CPU算法对照已推进；用户暂不安排GPU，完整SE/VASE/RadFlag及GREEN模型基线未验收。M3及以后未实施。详细配置、真实测试和阻塞见 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)。每个里程碑完成后更新该文件，记录commit或未提交状态、真实测试、未通过原因。任务编号便于Codex单独执行。
 
 | 里程碑 | 任务 | 交付与完成条件 |
 |---|---|---|

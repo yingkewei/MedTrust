@@ -4,7 +4,9 @@
 
 Trustworthy Medical Image Analysis System Based on Multimodal Large Language Models and Visual Evidence Verification
 
-> 项目状态：M0 工程基础和 M1 真实 MedGemma 单图推理已通过。固定版本 4B 模型在 RTX 4070 Ti SUPER 上以 BF16、batch_size=1 完成 CC0 胸片问答的首调用与重复调用；23 项 CPU 测试和真实 CUDA/BF16 运算测试通过。实际配置、耗时、显存和局限见 [实施状态](docs/IMPLEMENTATION_STATUS.md)。SE/VASE、动态策略和 UI 尚未实现；单样本运行不代表医学准确率。
+> 项目状态：M0 工程基础和 M1 真实 MedGemma 单图推理已通过（已发布至61a211f）。固定版本 4B 模型在 RTX 4070 Ti SUPER 上以 BF16、batch_size=1 完成 CC0 胸片问答的首调用与重复调用；当时23项CPU测试和真实CUDA/BF16运算测试通过。配置、耗时、显存和局限见 [实施状态](docs/IMPLEMENTATION_STATUS.md)。动态策略和UI尚未实现；单样本运行不代表医学准确率。
+>
+> M2真实开发基线已通过：四组batch的full/stream配对检查、20例完整21候选SE/VASE/RadFlag与GREEN评估完成。原始split有202张共享图像，本轮20张训练开发图像与test精确分离。结果、代价与局限见[GPU结果报告](docs/M2_GPU_RESULTS.md)；这不是论文最终测试成绩。动态策略和UI仍未实现。
 >
 > 仅用于科研、教学和公开基准评测；不用于临床诊断、治疗决策或真实患者管理。不要上传真实患者数据。
 

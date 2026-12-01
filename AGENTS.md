@@ -2,7 +2,7 @@
 
 ## 先读什么
 
-开始任何开发前，按顺序阅读 README.md、docs/01_PROJECT.md、docs/02_UPSTREAM.md、docs/03_ARCHITECTURE.md、docs/04_EXTENSIONS.md、docs/05_EVALUATION.md、docs/06_FEASIBILITY.md、docs/07_ROADMAP.md、docs/08_CODEX_START.md、THIRD_PARTY_NOTICES.md，再核对 docs/IMPLEMENTATION_STATUS.md、docs/UPSTREAM_LOCK.md 和实际代码。M0工程基础与M1真实MedGemma单图smoke已通过；SE/VASE及其后续模块尚未实现，配置草案不是已运行的实验。
+开始任何开发前，按顺序阅读 README.md、docs/01_PROJECT.md、docs/02_UPSTREAM.md、docs/03_ARCHITECTURE.md、docs/04_EXTENSIONS.md、docs/05_EVALUATION.md、docs/06_FEASIBILITY.md、docs/07_ROADMAP.md、docs/08_CODEX_START.md、THIRD_PARTY_NOTICES.md，再核对 docs/IMPLEMENTATION_STATUS.md、docs/UPSTREAM_LOCK.md 和实际代码。M0/M1及M2真实20例开发基线已通过；M2实际GPU对照、指标和局限见docs/M2_GPU_RESULTS.md，不能把小开发集结果当最终测试或医学正确率。M3及以后尚未实现，本轮成果未经用户确认不得推送。
 
 ## 工作准则
 

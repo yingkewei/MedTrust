@@ -1,0 +1,5 @@
+# Additions to the validated M1 environment; keep its torch/transformers stack.
+pyarrow==19.0.1
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.5.2

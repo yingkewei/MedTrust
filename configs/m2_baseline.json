@@ -1,0 +1,18 @@
+{
+  "status": "preparation_not_gpu_validated",
+  "upstream_commit": "1e821a5d45d2d37d673e2055b3a6ed71d07815b8",
+  "medgemma_revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+  "nli_revision": "2b65bccdedcead4bc685988bcc30153d4922a789",
+  "green_revision": "832389d56bbd45a36bbd61dfa4f0be76e99f1dad",
+  "dataset_revision": "bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9",
+  "primary": {"num_candidates": 1, "temperature": 0.1, "top_p": 0.9, "max_new_tokens": 200},
+  "original": {"num_candidates": 10, "temperature": 1.0, "top_p": 0.9, "max_new_tokens": 200},
+  "perturbed": {"num_candidates": 10, "temperature": 1.0, "top_p": 0.9, "max_new_tokens": 200},
+  "seed": 42,
+  "medgemma_dtype": "bfloat16",
+  "nli_dtype": "float32",
+  "green_dtype": "float16",
+  "development_images": 20,
+  "strict_entailment": false,
+  "alpha": 1.0
+}

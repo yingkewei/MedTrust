@@ -1,0 +1,24 @@
+# Separate Linux/Python3.11 environment, not the MedGemma environment.
+# GREEN package source is pinned in UPSTREAM_LOCK.md and installed separately.
+torch==2.5.1
+torchvision==0.20.1
+transformers==4.40.0
+tokenizers==0.19.1
+numpy==1.26.4
+accelerate==1.8.1
+huggingface-hub==0.34.4
+Pillow==11.2.1
+sentencepiece==0.2.0
+sentence-transformers==3.0.1
+datasets==3.2.0
+opencv-python==4.10.0.84
+dill==0.3.8
+protobuf==5.29.5
+scipy==1.13.1
+matplotlib==3.9.4
+scikit-learn==1.5.2
+pandas==2.2.3
+pyarrow==19.0.1
+pytest==8.3.5
+hf-transfer==0.1.9
+wheel==0.45.1

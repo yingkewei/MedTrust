@@ -12,6 +12,7 @@ env_green/
 !.env.example
 .huggingface/
 .cache/
+.config/
 external/
 data/
 datasets/

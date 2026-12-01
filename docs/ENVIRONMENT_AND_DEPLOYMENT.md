@@ -1,5 +1,7 @@
 # 环境与真实模型部署
 
+2026-11-30 GPU运行更新：M2批量采样对照、20例固定基线及GREEN已完成，原始证据已校验取回，详见M2_GPU_RESULTS.md。下文M2“未运行”描述对应此前离线部署阶段。
+
 更新：2026-11-30。M1已取得真实模型结果；CPU测试、真实GPU算子测试和真实模型推理分别记录，性能与异常见实施状态和原始本地日志。
 
 ## 私有部署配置
@@ -96,6 +98,29 @@ GPU脚本实际执行CUDA张量算术、BF16矩阵乘法及同一BF16舍入输�
 初轮慢版GemmaTokenizer在skip_special_tokens=True时仍保留终止标记；同一快照下实际比较慢版和GemmaTokenizerFast后，明确选择use_fast=True。保留初轮原始结果，最终结果同时保存完整解码文本和token IDs，便于审核输出处理；不改模型权重或tokenizer文件。
 
 样本取自官方notebook的CC0胸片，原始[Wikimedia许可页](https://commons.wikimedia.org/wiki/File:Chest_Xray_PA_3-8-2010.png)标注Stillwaterising与CC0。Google托管JPEG的SHA256为 fe91f79efbb8e962895751757bc4c3bee10dcc42f94fb4c2a43ff795a6a453d0。此为开发smoke，不是基准测试，不据此报告准确率或泛化性能。
+
+## M2离线环境准备（GPU基线未运行）
+
+M2用户已确认NLI/GREEN下载及GREEN/Llama2条款、旧HF token撤销换新。NLI/GREEN及VQA-RAD通过同一官方CDN路线完成，8个LFS文件逐个核对官方SHA256。模型forward、真实多候选显存及20例完整基线尚未运行，用户暂不安排GPU。
+
+主环境只增加数据/评估包，保留PyTorch2.6.0+cu124和Transformers4.53.3。GREEN使用`$MEDTRUST_ENV_ROOT/medtrust-m2-green-py311`，实际Python3.11.18、PyTorch2.5.1+cu124、Transformers4.40.0、green_score0.0.13，pip check通过。创建过程使用项目内Conda缓存、register_envs=false与已缓存conda-forge Python，不修改base和系统环境。
+
+依赖获取先用官方PyPI生成pip解析报告，以服务器已有aria2和TUNA传输wheel，逐一核对原始官方PyPI SHA256，再离线安装。实际新增主环境10个wheel、GREEN环境77个wheel的哈希已整理成对应`requirements/m2-*-linux-py311.lock`。报告/freeze保留私有outputs/m2，不把其中机器路径作为公开环境配置。
+
+已有已校验wheel缓存和独立Python3.11 prefix时，可用下列整理命令安装相同包；固定GREEN源码必须先按UPSTREAM_LOCK取得。服务器使用固定git archive快照，不将无.git目录误称为服务器clone。此段为已执行恢复过程的通用化说明，未在另一全新prefix重复部署。
+
+```bash
+MEDTRUST_PY="$MEDTRUST_ENV_ROOT/medtrust-m1-py311/bin/python"
+MEDTRUST_GREEN_PY="$MEDTRUST_ENV_ROOT/medtrust-m2-green-py311/bin/python"
+"$MEDTRUST_PY" -m pip install --no-index --find-links "$MEDTRUST_ROOT/.cache/wheels" \
+  --require-hashes -r requirements/m2-main-linux-py311.lock
+"$MEDTRUST_GREEN_PY" -m pip install --no-index --find-links "$MEDTRUST_ROOT/.cache/wheels" \
+  --require-hashes -r requirements/m2-green-linux-py311.lock
+"$MEDTRUST_GREEN_PY" -m pip install --no-index --no-build-isolation --no-deps -e external/GREEN
+"$MEDTRUST_GREEN_PY" -m pip check
+```
+
+CPU检查中CUDA可见数固定0。已验证上游数学/采样接口夹具、NLI tokenizer、MedGemma VASE输入处理、GREEN CheXagentTokenizer和原解析器行为；OpenAI模块未导入。GREEN无结构文本可被官方解析器记作0，单独保留格式警告，不能据此解释为医学正确性。实际图像泄漏审计与后续GPU命令见M2_EXPERIMENT_PROTOCOL。
 
 ## 公开信息检查与范围
 

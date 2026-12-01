@@ -4,9 +4,45 @@
 
 ## 当前结论
 
+发布记录更新（2026-12-01）：用户已明确授权提交并推送M2代码、部署/协议文档与真实实验汇总。下方“未提交/推送”描述为验收时的历史状态；原始权重、数据、模型回答、机器日志与凭证不纳入公开提交。
+
+**M2真实开发基线已通过（2026-11-30）。** 用户恢复四张4070资源后，batch1/2/5/10的full与stream各两次真实调用及四组配对检查均通过；20/20开发样本完整1+10+10流程通过，生成420条候选、NLI forward1778次；20/20 GREEN通过，解析警告0。真实候选按原上游评分块对照，20例SE/VASE/RadFlag最大差0。原始结果与分阶段代价见[GPU结果报告](M2_GPU_RESULTS.md)。GREEN代理正类12/20、均分0.5；SE/VASE/RadFlag AUROC分别0.515625/0.619792/0.583333，仅为小开发集描述结果。本轮未提交/推送。
+
+## 此前离线准备与启动记录（历史状态，已由上述真实结果更新）
+
+2026-11-30追加：用户已通知四张4070空闲并授权完成剩余GPU任务。重新SSH认证后实际核对四卡各约16070MiB空闲，已启动batch1/2/5/10各自full/stream真实采样、等效性检查及后续基线调度。当前属于真实运行进行中，结果以本轮实际日志为准；下文“暂不安排GPU”是上一轮离线准备的历史决定，已被本次授权更新。本轮仍不推送GitHub。
+
+**M2离线准备进行中，完整基线尚未验收。** 起点为用户已审查的`61a211fa48842f14cb9d10f3ef21c48e5a47ad74`。本轮用户确认旧HF token已撤销换新，批准NLI/GREEN官方下载并接受GREEN/Llama2条款。实际检查时四张4070均忙、可用显存不足；用户随后明确“先推进下载和离线准备，GPU暂不安排”。本轮没有启动任何M2 GPU模型测试，不将准备工作登记为真实VASE/GREEN基线通过。本轮未提交/推送，仍须等待用户确认。
+
+M2实施计划见`docs/superpowers/plans/2026-11-30-m2-fixed-vase.md`；适配边界见`M2_UPSTREAM_ADAPTATIONS.md`；冻结开发协议及后续命令见`M2_EXPERIMENT_PROTOCOL.md`。已有真实下载/环境/数据证据和CPU对照，但这不等于模型实验成绩。
+
+| M2检查 | 已核实状态 | 性质与证据边界 |
+|---|---|---|
+| NLI/GREEN/VQA-RAD获取 | passed | 8个LFS文件完成官方SHA256；普通配置/自定义tokenizer代码先核对官方Git blob。下载及校验总耗时1174.039s，服务器日志含M2_MODELS_AND_DATA_VERIFIED |
+| 主环境增加数据/评估依赖 | passed | 保持torch2.6.0+cu124/Transformers4.53.3；新增PyArrow19.0.1、Pandas2.2.3、SciPy1.13.1、scikit-learn1.5.2，官方PyPI wheel哈希核验，pip check通过 |
+| 独立GREEN环境 | 安装/pip check通过 | 名称medtrust-m2-green-py311，Python3.11.18、torch2.5.1+cu124、Transformers4.40.0、green_score0.0.13；不降级MedGemma环境、不修改系统/base |
+| 本地CPU测试 | passed，32项 | 包含故障注入的预算/失败日志检查，不能当作医学模型结果 |
+| 服务器CPU测试 | passed，32项 | 最新代码已在服务器实际执行，未加载医学模拟模型验收 |
+| 原始VASE数学/采样接口对照 | passed，algorithm_fixture | token logprobs、SE、对齐VASE、RadFlag、聚类覆盖、HF收集hook、官方AUG共7项；标记simulated=true、medical_inference=false，小型随机CPU模型不是MedGemma |
+| VQA-RAD真实图像级审计 | passed | train1793行/313张图像，test451行/203张；编码与RGB哈希均有202张交集，不声称原始split图像独立 |
+| 冻结开发数据 | passed | 排除test图像后91张具有开放式问题的训练图像，seed42固定20张不同图像，test精确RGB交集0；question与offline references分文件 |
+| NLI本地tokenizer/config | passed，未forward | DebertaV2TokenizerFast实际读取固定快照；0/1/2标签映射核对；CUDA可见数0，无NLI模型调用 |
+| VASE官方输入处理 | passed，未forward | 慢GemmaTokenizer、额外special IDs实际核对；四个输入tensor可拼接，图像经官方processor变为896×896，配置继承top_k=50。未加载MedGemma权重运行 |
+| GREEN包/tokenizer/解析器 | passed，未forward | green_score0.0.13导入与无模型CPU构造、固定本地CheXagentTokenizer通过。首次夹具错误地期待无结构文本返回None，实际官方原行为是0；保留失败日志，修正夹具后复检通过。不将该0当作真实模型评分 |
+| 真实MedGemma多候选/full-stream对照、batch1/2/5/10 | not_run | 只有代码和CPU接口夹具，不能填写真实GPU显存/耗时 |
+| 真实NLI聚类、20例21候选基线、GREEN/指标 | not_run | 没有模型答案、GREEN分数、AUROC/AUG成绩，不以规则/模拟模型补齐 |
+
+M2代码已准备：固定上游文件SHA/AST选择加载、原始扰动与数学函数、M1/VASE两个processor profile、命名子种子、多候选full/stream采样、FP32 NLI委托、逐样本固定预算runner、独立GREEN离线入口和官方指标入口。失败保留已完成chunk和尝试调用计数。GPU代码尚未真实集成验证；M1历史验收不等于M2修改后的适配器已经GPU回归。
+
+服务器SSH本轮多次中断，后台下载/安装因nohup得以完成。重新认证后已完成最终CPU/processor/tokenizer复检及证据ZIP回收；ZIP SHA256为`c9388a60bdd28f64133097e18a1c183e55915273a0169d7f2fc6638b4f95aff3`，包内12项文件哈希和本地/服务器src指纹均已核对。原始证据在gitignored `outputs/m2/retrieved`，SSH执行/首次失败日志保留在`outputs/remote/worker-m2-retry2`。
+
+新增Linux/Python3.11依赖哈希清单：`requirements/m2-main-linux-py311.lock`含10个主环境新增wheel，与M1清单联合使用；`requirements/m2-green-linux-py311.lock`含77个GREEN环境wheel。均取自实际官方PyPI解析报告、下载后逐文件校验。Conda提供Python/pip/setuptools/packaging，GREEN包由固定源码另行安装；平台清单不等于通用跨系统锁。
+
+## M1历史验收（已发布至61a211f）
+
 **M1通过：已获得真实MedGemma单图英文VQA结果。** 固定原定google/medgemma-4b-it，在独立Python3.11环境和空闲RTX4070 Ti SUPER上以BF16、batch_size=1运行CC0开发胸片，最终首调用与重复调用均成功。23项CPU测试、真实CUDA张量与BF16运算、pip check均通过。没有使用模拟模型替代验收，也不据单样本运行报告医学准确率。
 
-M2及以后未实施。下一阶段是固定上游SE/VASE的小批次对照与独立离线评估；本轮不继续开发Gradio、RAG、Agent、局部视觉校验或动态路由。
+M2正在准备固定上游SE/VASE的小批次对照与独立离线评估；M3及以后未实施。本轮不开发Gradio、RAG、Agent、局部视觉扩展或动态路由。
 
 ## 完成状态
 
@@ -22,7 +58,8 @@ M2及以后未实施。下一阶段是固定上游SE/VASE的小批次对照与�
 | 合法样本T03 | 已完成最小开发加载 | 官方示例CC0胸片，来源/许可/SHA256检查通过；不将其登记为基准数据集 |
 | GPU算子测试 | passed，真实 | CUDA精确算术与BF16 matmul/FP32参考比较，relative L2=0.00167265418 |
 | 真实模型smoke T04 | passed，真实 | 最终首调用/重复调用各1次generate、各1条候选，simulated=false；原始回答、token IDs和配置保留本地JSON |
-| M2及以后 | 未实施 | 无SE/VASE、GREEN评测、动态预算、UI、局部扰动、RAG或Agent |
+| M2 | 进行中，未验收 | 下载/独立环境/适配与离线准备；实际模型基线未运行 |
+| M3及以后 | 未实施 | 无动态预算、UI、局部视觉扩展、RAG或Agent |
 
 ## 真实模型配置与测量
 

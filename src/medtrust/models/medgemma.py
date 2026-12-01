@@ -13,6 +13,7 @@ from typing import Any
 
 from medtrust.models.base import GenerationError, ModelUnavailableError
 from medtrust.schemas import Candidate, GenerationBatch, GenerationConfig
+from medtrust.randomness import SeedStream, derive_seed
 
 MODEL_ID = 'google/medgemma-4b-it'
 SYSTEM_PROMPT = 'You are an expert radiologist.'
@@ -71,10 +72,14 @@ def _load_runtime() -> tuple[Any, Any, Any, Any, str]:
 
 
 class MedGemmaModel:
-    """M1 adapter: one image, one candidate, BF16, one explicitly selected CUDA GPU."""
+    """Real BF16 adapter with distinct M1 smoke and pinned VASE processor profiles."""
 
-    def __init__(self, model_dir: Path, *, revision: str, device: str = 'cuda:0') -> None:
+    def __init__(self, model_dir: Path, *, revision: str, device: str = 'cuda:0', profile: str = 'm1') -> None:
         self.revision = validate_revision(revision)
+        if profile not in ('m1','vase'):
+            raise ValueError('Unknown MedGemma generation profile')
+        self.profile=profile
+        self._generation_index=0
         if not re.fullmatch(r'cuda:\d+', device):
             raise ValueError('M1 requires an explicit CUDA device, with no CPU fallback')
         self.model_dir = Path(model_dir).resolve()
@@ -97,8 +102,10 @@ class MedGemmaModel:
                     low_cpu_mem_usage=True, attn_implementation='sdpa',
                 ).eval()
                 self._processor = processor_class.from_pretrained(
-                    str(self.model_dir), local_files_only=True, trust_remote_code=False, use_fast=True,
+                    str(self.model_dir), local_files_only=True, trust_remote_code=False, use_fast=profile=='m1',
                 )
+                if profile=='vase':
+                    self._processor.tokenizer.add_special_tokens({'additional_special_tokens':['\n','<end_of_turn>']})
                 torch.cuda.synchronize(self.device)
                 self.runtime_info = {
                     'model_id': MODEL_ID, 'model_revision': revision,
@@ -106,6 +113,7 @@ class MedGemmaModel:
                     'device_name': torch.cuda.get_device_name(self.device),
                     'device_capability': list(torch.cuda.get_device_capability(self.device)),
                     'dtype': 'bfloat16', 'attention_implementation': 'sdpa', 'batch_size': 1,
+                    'profile':profile,
                     'load_ms': (perf_counter()-started)*1000,
                     'load_peak_allocated_mb': torch.cuda.max_memory_allocated(self.device)/2**20,
                     'load_peak_reserved_mb': torch.cuda.max_memory_reserved(self.device)/2**20,
@@ -120,6 +128,8 @@ class MedGemmaModel:
 
     def generate(self, image: object, question: str, config: GenerationConfig) -> GenerationBatch:
         self.last_generation_info = {}
+        if self.profile!='m1':
+            raise ValueError('Use generate_candidates for the explicit upstream VASE profile')
         if config.num_candidates != 1:
             raise ValueError('M1 supports exactly one candidate per call (batch_size=1)')
         if not isinstance(image, self._Image.Image):
@@ -127,10 +137,13 @@ class MedGemmaModel:
         if image.width <= 0 or image.height <= 0 or image.width*image.height > 25_000_000:
             raise ValueError('Invalid image dimensions or image exceeds the pixel limit')
         messages = build_messages(image.convert('RGB'), question)
+        call_index=self._generation_index
+        self._generation_index+=1
+        actual_seed=config.seed if call_index==0 else derive_seed(config.seed,f'generate:{call_index}')
         torch = self._torch
         try:
             with torch.cuda.device(self.device):
-                torch.manual_seed(config.seed)
+                torch.manual_seed(actual_seed)
                 torch.cuda.synchronize(self.device)
                 torch.cuda.reset_peak_memory_stats(self.device)
                 started = perf_counter()
@@ -168,12 +181,53 @@ class MedGemmaModel:
                     'generate_ms': (generated_at-preprocessed)*1000,
                     'peak_reserved_mb': torch.cuda.max_memory_reserved(self.device)/2**20,
                     'generation_config': asdict(config), 'system_prompt': SYSTEM_PROMPT,
+                    'actual_seed':actual_seed,'call_index':call_index,
                     'effective_generation_kwargs': dict(generation_kwargs),
                     'question_prefix': QUESTION_PREFIX, 'image_size': [image.width,image.height],
                 }
-                candidate = Candidate(answer, config.seed, (generated_at-preprocessed)*1000, simulated=False)
+                candidate = Candidate(answer, actual_seed, (generated_at-preprocessed)*1000, simulated=False)
                 return GenerationBatch((candidate,), num_model_calls=1, elapsed_ms=elapsed_ms,
                                        model_id=MODEL_ID, model_revision=self.revision,
                                        simulated=False, peak_gpu_memory_mb=peak_mb)
         except Exception as error:
             raise GenerationError('Real MedGemma inference failed; no fallback was used') from error
+
+    def generate_candidates(self, images, question: str, config: GenerationConfig, *,
+                            upstream, sampling_key: str, batch_size: int = 1, score_mode: str = 'stream'):
+        """Official VASE profile, explicitly seeded chunks; no reference answers.
+
+        Same key/seed/batch replays a request. Different chunk sizes consume RNG
+        differently and are not claimed to yield identical candidate token IDs.
+        All candidates in a chunk share its measured invocation time, so callers
+        must aggregate chunk timings rather than sum candidate timing fields.
+        """
+        from time import perf_counter
+        from medtrust.models.sampling import generate_chunk
+        if self.profile!='vase': raise ValueError('Use the explicit vase processor profile')
+        if type(batch_size) is not int or batch_size<1 or len(images)!=config.num_candidates:
+            raise ValueError('Invalid batch size or candidate/image budget')
+        if not isinstance(sampling_key,str) or not sampling_key:
+            raise ValueError('A replayable sample/phase key is required')
+        library=upstream.algorithms()
+        chunks=[]
+        seeds=SeedStream(config.seed)
+        started=perf_counter()
+        try:
+            for offset in range(0,len(images),batch_size):
+                seed=seeds.next(f'{sampling_key}:batch={batch_size}:offset={offset}')
+                chunk=generate_chunk(self,images[offset:offset+batch_size],question,config,
+                                     seed=seed,mode=score_mode,library=library)
+                chunk['candidate_offset']=offset
+                chunks.append(chunk)
+        except Exception as error:
+            failure=GenerationError('Real VASE candidate generation failed; no fallback was used')
+            failure.partial_result={'chunks':chunks,'num_requested':len(images),
+                                    'num_generated':sum(x['num_generated'] for x in chunks),
+                                    'num_model_calls':len(chunks)+1,'completed_model_calls':len(chunks),
+                                    'elapsed_ms':(perf_counter()-started)*1000,'simulated':False,'status':'error'}
+            raise failure from error
+        return {'chunks':chunks,'num_model_calls':len(chunks),'num_generated':len(images),
+                'elapsed_ms':(perf_counter()-started)*1000,'batch_size':batch_size,
+                'sampling_key':sampling_key,'simulated':False,
+                'peak_allocated_mib':max(x['peak_allocated_mib'] for x in chunks),
+                'peak_reserved_mib':max(x['peak_reserved_mib'] for x in chunks)}

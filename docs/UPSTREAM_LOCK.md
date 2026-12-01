@@ -2,6 +2,8 @@
 
 核查日期：2026-11-29（Asia/Shanghai）。项目起点：`838a86c3c2815af2d08c1f3b20fe835528f8b8e3`。
 
+2026-11-30运行更新：固定版本MedGemma BF16、NLI FP32和GREEN FP16已完成真实GPU验证；20例SE/VASE/RadFlag开发基线及GREEN全部通过，模型/数据revision未更换。四种batch full/stream token与概率对照通过，真实保存候选与原始评分块20例最大差0。具体指标、参数与边界见M2_GPU_RESULTS.md；本文件下文保留早期核查时的未运行状态作为历史记录，以最新结果报告为准。
+
 本文件区分源码事实、实施决策与未验证条件。固定源码不等于已复现；M0核查时未运行任何基础模型、NLI或GREEN，M1真实运行证据另见IMPLEMENTATION_STATUS。`external/` 下源码仅作本地核查，未修改、未复制进 `src/`、不进入公开提交。
 
 ## 固定版本与复用边界
@@ -58,9 +60,9 @@ GREEN `setup.py` 声明：Python >=3.9,<3.13；torch >=2.4,<2.6；torchvision >=
 | 对象 | ID / 来源 | revision / 已核查状态 |
 |---|---|---|
 | MedGemma | `google/medgemma-4b-it` | M1经官方API锁定 `290cda5eeccbee130f987c4ad74a59ae6f196408`；用户确认条款与下载，官方认证通过。服务器已经官方CDN取得完整权重及tokenizer，并验证官方SHA256；独立Python3.11环境、真实CUDA/BF16算子和单图VQA首调用/重复调用均通过，指标见实施状态。[模型条款](https://huggingface.co/google/medgemma-4b-it)独立于代码许可 |
-| NLI | `microsoft/deberta-v2-xlarge-mnli` | ID 由 VASE 实际代码确认；权重/数据卡许可与 revision 待 M1/M2 核查；未下载 |
-| GREEN | 上游使用 `StanfordAIMI/GREEN-radllama2-7b` | 名称需与 HF 实际仓库 canonical ID 对齐，模型 revision、基础模型许可和访问权限尚未验证；未下载 |
-| VQA-RAD HF 镜像 | `flaviagiammarino/vqa-rad` | [数据卡](https://huggingface.co/datasets/flaviagiammarino/vqa-rad/blob/main/README.md) 声明 CC0-1.0、train1793/test451，描述删除了原始数据中重复 triplet；未下载、未做图像重叠审计、revision 未锁定，不能声称与原始归档字节一致 |
+| NLI | `microsoft/deberta-v2-xlarge-mnli` | M2官方API锁定`2b65bccdedcead4bc685988bcc30153d4922a789`，模型卡MIT，无访问门禁，label 0/1/2为CONTRADICTION/NEUTRAL/ENTAILMENT。完整权重与spm已下载、官方SHA256通过，真实本地tokenizer检查通过；NLI模型forward未运行 |
+| GREEN | 官方canonical `StanfordAIMI/GREEN-RadLlama2-7b` | M2锁定`832389d56bbd45a36bbd61dfa4f0be76e99f1dad`，模型卡llama2、base_model StanfordAIMI/RadLLaMA-7b；用户确认条款及下载。完整权重/tokenizer官方SHA256通过，独立环境安装和pip check通过；未替换其他GREEN模型，模型forward未运行 |
+| VQA-RAD HF镜像 | `flaviagiammarino/vqa-rad` | M2锁定`bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9`，CC0-1.0；两个parquet共34,496,718 bytes，已下载并核对官方SHA256。实际审计1793/451行、313/203张独立图像，跨split相同图像202张。训练部分排除test图像后91张具有开放式问题；固定20张开发图像，与test精确RGB哈希交集0。不声称与原始OSF归档字节一致 |
 | SLAKE / GEMeX / LLaVA-Med | 原规划链接 | 本轮未核查源码、许可或下载；P1/P2 候选，不阻塞 M0 |
 
 公开数据卡的许可声明仅作为待实施数据获取的证据，本轮没有据此公开任何图像或原始问答。后续模型访问检查先取授权状态/小配置元数据，锁定 SHA 后再确认权重下载。
@@ -74,3 +76,22 @@ GREEN `setup.py` 声明：Python >=3.9,<3.13；torch >=2.4,<2.6；torchvision >=
 3. M2 优先复用 VASE 的 NLI 聚类、长度归一化 SE 和 VASE 分布计算；配置/间接导入修补与算法变化分别记录，等效性通过同输入、同 token/logprob 的对照证明。
 4. M3 才实现两阶段动态预算，原图/扰动候选预算分别计数，所有额外调用计入成本；阈值仅用验证集。
 5. M4 才集成本地 Gradio；M5 再做局部敏感性。当前未声称算法新颖性或可靠性增益。
+
+## M2官方文件校验元数据（2026-11-30）
+
+以下大小/SHA256来自验证TLS的HF官方API元数据，服务器日志已确认8个LFS文件逐一完成SHA256校验，记录`M2_MODELS_AND_DATA_VERIFIED`；这仍不代表模型forward已运行。NLI/GREEN下载及条款已取得用户明确确认。旧HF token撤销换新也已由用户确认，新获取过程不向镜像或服务器发送长期token。
+
+| 固定对象与文件 | bytes | 官方SHA256 |
+|---|---:|---|
+| NLI pytorch_model.bin | 1,773,982,007 | cc41eeb065c6ab3f7e88f8dab756334abb1f77a1136fec8cf02442143934c253 |
+| NLI spm.model | 2,447,305 | 5598d5e96f339a8d980c15f9afd405a2e5e1be7db41de3ed13b0f03fac1e8c17 |
+| GREEN model-00001-of-00003.safetensors | 4,938,985,352 | 6123664f7ec846809e176164cfcbe5d1fc093db533e03d710c42a6304b58f74b |
+| GREEN model-00002-of-00003.safetensors | 4,947,390,880 | 624058eaf73ec34d4113390bdda20be416fb73cd9ab08f27a2e81b101dc62b33 |
+| GREEN model-00003-of-00003.safetensors | 3,590,488,816 | d1082c88976866c4c91fad6522c521a911a5f5026f0b371357d0341c2c9be21b |
+| GREEN tokenizer.model | 499,723 | 9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347 |
+| VQA-RAD train parquet | 24,183,983 | b07c3441467b99060e5ec412ddd05be06f86f01f23bfa3debfbbcab47874a06e |
+| VQA-RAD test parquet | 10,312,735 | eb520bdab1116dd4f420120da19049d2315389fa126d031f65ec42e153264ea7 |
+
+GREEN三片权重共13,476,865,048 bytes。该模型包含自定义tokenization_chexagent.py，按固定Git blob校验后仅保存在私有快照；已检查其tokenizer初始化、导入及网络/文件调用点。GREEN包原实现需要trust_remote_code以使用这个tokenizer，离线runner固定本地目录和HF_MODULES_CACHE，检查完整manifest，不从浮动仓库执行代码。图像URL可视化函数不用于本项目的纯文本GREEN输入。
+
+实际适配文件清单与改动理由见`M2_UPSTREAM_ADAPTATIONS.md`；开发集隔离、固定预算、指标定义及尚未执行的GPU命令见`M2_EXPERIMENT_PROTOCOL.md`。CPU合成夹具只能证明数学/采样接口，不替代真实MedGemma、NLI或GREEN验收。

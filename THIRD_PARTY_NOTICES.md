@@ -1,6 +1,6 @@
 # Third-party notices / 第三方说明
 
-当前可提交内容未复制任何第三方算法源码、模型权重或数据集；已新增独立工程契约和诊断脚本。本地 `external/` 下上游克隆由 Git 忽略，不随项目发布。具体版本、许可证据及复用边界见 `docs/UPSTREAM_LOCK.md`。
+M2的`src/medtrust/scoring/fixed.py`包含对固定VASE主流程的分布对齐/分数编排适配，保留原版权和完整MIT许可于`licenses/VASE-MIT.txt`。其余算法函数和扰动定义从本地固定上游快照原样选择加载，不在公开仓库再分发其完整源码。本地`external/`上游快照由Git忽略，不随项目发布；没有模型权重或数据集纳入提交。具体版本、许可证据及复用边界见`docs/UPSTREAM_LOCK.md`和`docs/M2_UPSTREAM_ADAPTATIONS.md`。
 
 - VASE (https://github.com/Merrical/VASE)：MIT；如复制或修改代码，须保留原版权和完整许可声明；检查其所借鉴代码的各自许可。
 - MedGemma (https://github.com/google-health/medgemma)：代码许可按固定版本核查；权重 https://huggingface.co/google/medgemma-4b-it 受 Health AI Developer Foundations 独立条款约束。
