@@ -14027,7 +14027,7 @@
       }
     }
   ],
-  "grid_selection": "none; incomplete probe relations and batch1→batch5 distribution change require validation",
+  "grid_selection": "none; incomplete probe relations and batch1\u2192batch5 distribution change require validation",
   "historical_online_cost": {
     "B0": {
       "n": 40,
@@ -14196,9 +14196,15 @@
     "GREEN is a report-comparison proxy, not medical truth",
     "all old internal40 labels are reported; excluded from new rule selection",
     "probe5 missing relations fail closed, not imputed",
-    "development uses old batch10 candidate draws; validation/internal use old sequential batch1 draws",
+    "development20, validation and internal saved candidates all use batch1 Stream; V2 batch5 is separately measured",
     "same saved prefixes do not establish two-stage batch5 candidate or runtime equivalence",
     "PAV validation ranking is in-sample; ties use sample-id order AND tie-expected diagnostics",
     "Wilson after threshold search is pointwise, not a simultaneous coverage guarantee"
-  ]
+  ],
+  "provenance_erratum_20261202": {
+    "previous_batch10_description": "incorrect; batch10 profiling is separate from development20 baseline",
+    "verified_generation_groups": 60,
+    "verified_stream_single_candidate_chunks": 420,
+    "original_candidate_values_unchanged": true
+  }
 }

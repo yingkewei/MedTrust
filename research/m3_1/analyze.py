@@ -254,7 +254,7 @@ def main():
     public['limitations'] = ['GREEN is a report-comparison proxy, not medical truth',
         'all old internal40 labels are reported; excluded from new rule selection',
         'probe5 missing relations fail closed, not imputed',
-        'development uses old batch10 candidate draws; validation/internal use old sequential batch1 draws',
+        'development20, validation and internal saved candidates all use batch1 Stream; V2 batch5 still changes the draw profile',
         'same saved prefixes do not establish two-stage batch5 candidate or runtime equivalence',
         'PAV validation ranking is in-sample; ties use sample-id order AND tie-expected diagnostics',
         'Wilson after threshold search is pointwise, not a simultaneous coverage guarantee']

@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "simulated": false,
+  "independent_test": false,
+  "source_run_sha256": "4ca6cbc56545700c262d321b159059a05be0bbdf12971072e32340d12e69f194",
+  "case_hash_chain": "f16aec9a3b3188ef48ea9c499a0426394f0777c473d203248966e81426d0fd93",
+  "contributing_records": 60,
+  "unit": "image",
+  "seed": 42,
+  "groups": {
+    "same21": {
+      "n": 16,
+      "mean_probe_minus_noprobe_s": 0.07670235895784572,
+      "probe_minus_noprobe_nli": 2
+    },
+    "same11": {
+      "n": 6,
+      "mean_probe_minus_noprobe_s": 0.002862425365795692,
+      "probe_minus_noprobe_nli": 0
+    },
+    "different_budget": {
+      "n": 8,
+      "mean_probe_minus_noprobe_s": 5.963287101127207,
+      "probe_minus_noprobe_nli": 131
+    }
+  },
+  "interpretation": "Posthoc descriptive grouping by actual route; not randomized causal isolation or medical efficacy."
+}

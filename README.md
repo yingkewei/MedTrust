@@ -4,13 +4,13 @@
 
 Trustworthy Medical Image Analysis System Based on Multimodal Large Language Models and Visual Evidence Verification
 
-> 项目状态（2026-12-02）：M0、M1、M2已验收，最新已发布且用户审查提交为0a409f6。固定MedGemma-4B-IT以BF16运行，模型/数据版本保持不变。最新测试、进度与未完成项见[实施状态](docs/IMPLEMENTATION_STATUS.md)。
+> 项目状态（2026-12-02）：M0、M1、M2已验收，用户最新审查提交为4180ffd。M3.1续轮已完成真实GPU集成和开发/验证研究，**独立算法收益尚未验收，不进入M4**。本次公开发布已获用户授权。固定MedGemma-4B-IT以BF16运行，模型/数据版本不变，详见[实施状态](docs/IMPLEMENTATION_STATUS.md)。
 >
 > M2真实开发基线已通过，见[M2报告](docs/M2_GPU_RESULTS.md)。M3本轮已完成源码完整性修复、20/30/40数据冻结、30例独立校准及40例六条件真实内部实验，见[M3完整报告](docs/M3_FAIR_RESULTS.md)。当前校准规则未获得接受阈值，动态条件均运行完整预算；缓存减少NLI调用，整体时延收益较小，batch5固定基线更快。未证实动态预算或医学可靠性改善。M3首轮实现与内部评估完成，算法优化未结项；UI未实施。
 >
 > 仅用于科研、教学和公开基准评测；不用于临床诊断、治疗决策或真实患者管理。不要上传真实患者数据。
 
-M3.1已完成已有数据离线失败分析、独立V2原型与CPU验证，阶段整体尚未完成；尚无V2真实GPU收益结论。先看[当前情况、审阅事项与停止原因](docs/M3_1_HANDOFF.md)，完整材料见[M3.1审阅入口](docs/M3_1_REVIEW_INDEX.md)。原M3结果保留，本次阶段性发布已获用户授权，M4未开展。
+M3.1续轮：42例次工程pilot、150组三seed真实候选采集、120例次在线对比、2条真实校准加载smoke全部通过；本地70项CPU通过，433文件完整证据备份SHA通过。30图seed42上固定21平均16.471秒、探针动态15.327秒、无探针动态13.695秒、固定11为8.422秒；停止不等于接受，所有校准阈值仍None。其他seed存在较大风险漂移，不能把本轮时延下降称为已验证的可靠性收益。见[本轮真实结果](docs/M3_1_RESULTS.md)、[三seed分析](docs/M3_1_DEV_VALIDATION_RESULTS.md)及[审阅入口](docs/M3_1_REVIEW_INDEX.md)。原M2/M3 V1结果保留；官方test仅图像审计、未确认性推理，人工核对0/12。
 
 ## 项目简介
 

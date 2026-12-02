@@ -66,6 +66,9 @@ class V2ChunkSampler(VisualCandidateSampler):
             self.calls.append({'candidate_ids': list(chunk.candidate_ids), 'status': 'passed', 'generation': generation})
             for i, cid in enumerate(chunk.candidate_ids):
                 results[cid] = {'text': actual['texts'][i], 'logprobs': actual['token_logprobs'][i],
+                                'token_ids': actual['token_ids'][i],
+                                'selected_all_token_logprobs': actual['selected_all_token_logprobs'][i],
+                                'special_token_ids': actual['special_token_ids'],
                                 'actual_seed': actual['seed'], 'config_seed': chunk.config_seed,
                                 'sampling_key': chunk.sampling_key,
                                 'perturbation_seed': chunk.perturbation_seeds[i] if chunk.perturbation_seeds else None,

@@ -103,3 +103,15 @@ GREEN三片权重共13,476,865,048 bytes。该模型包含自定义tokenization_
 版本、权重、精度均保持M2。20例前缀补缺后，30例独立验证和40例六条件真实在线实验/离线GREEN已完成；原始固定评分文件未改。40例固定batch1与动态满预算候选/聚类完全相同，float32/float64最大风险差2.3097e-7；R0/R1的候选/语义ID/分数/路由逐项一致。NLI调用5934→3342，主运行wall time46.86→44.46秒，但仍慢于固定batch1/5，不能称动态预算已提速。PAV在验证风险结点与sklearn1.5.2最大差0；结点间阶梯映射是本项目冻结选择。
 
 正式冻结为开发20/验证30/内部40，保守隔离1张可能相关MRI；患者级独立性未建立。三个接受阈值均为None，R2覆盖0且接受错误率N/A。主结果、顺序复查、真实失败和边界见M3_FAIR_RESULTS.md；没有官方test全量新成绩或人工专家答案验证。
+
+## M3.1续轮真实集成更新（2026-12-02，起点4180ffd）
+
+上述模型revision/权重校验、MedGemma BF16、NLI FP32、GREEN FP16和VASE固定commit保持不变，不新装包、不下载权重、不改系统/base；原src及M2/M3 V1冻结保留。M2开发20真实60组均batch1、420chunk均Stream，原batch10描述来自另一profiling，勘误不改原数据。
+
+历史缺关系逐步补至360/360子集，新增6条判断，指定4070上FP32再复核6次标签一致，新增真实forward共12。保持原get_semantic_ids覆盖行为，缓存只复用已执行的有向NLI结果，没有并查集替换或未来语义ID裁切。
+
+V2独立research运行器复用既有MedGemma/官方扰动/Token采分/DeBERTa及fixed.py；真实6图七条件42例次、开发20/验证30三seed150组、验证30 seed42四方法120例次均通过，另2条实际校准加载smoke通过。在线2650候选记录（含自检）与固定参照/R01采集Token、实际seed、扰动、语义ID一致，LogProb/风险差0；fixed.py最大绝对差2.66830e-7（pilot2.87104e-7）。非有限特殊Token的JSON null只核对位置/身份，不伪造值。
+
+R01源码ZIP SHA e9b2f3ec30c6b78b7e5b890ddaee7884f98fff0369d4086ed93fbe6f35774ef3；R02 3a60ea18a3740a547a87a6d9a7bc26087a51d6ce3c22761d9c0fdce0887df3c0。R02策略FP3及calibration.v3按实际seed/停止路径重新绑定，不把旧R01校准移用。GREEN精确图像/问题/参考/主回答复用132条，13组唯一新输入真实补评完成全部150标签。
+
+原0.2错误代理目标不改、所有接受阈值None。验证其他seed存在较大满预算风险漂移，当前未证明独立可靠性收益；30图seed42实测成本仅描述研究运行。官方test只做无答案图像审计/候选清单，不作新推理或GREEN；医学人工核对0/12。详见[M3.1结果](M3_1_RESULTS.md)、[三seed研究](M3_1_DEV_VALIDATION_RESULTS.md)及[运行绑定](M3_1_RUNTIME_BINDING.md)。

@@ -1,0 +1,39 @@
+{
+  "schema": "medtrust.m3.1.official_image_audit.v1",
+  "status": "image_audit_complete_conservative_quarantine",
+  "dataset_revision": "bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9",
+  "test_columns_read": [
+    "image",
+    "question"
+  ],
+  "test_answers_read": false,
+  "test_error_labels_read": false,
+  "model_inference_calls": 0,
+  "test_rows": 451,
+  "unique_test_images": 203,
+  "prior_images": 91,
+  "exact_cross_rgb": 0,
+  "cross_near_flags": 3,
+  "within_near_flags": 3,
+  "candidate_image_groups": 200,
+  "quarantined_image_groups": 3,
+  "selected_one_question_per_group": 197,
+  "selection": "lexicographically smallest image hash in non-quarantined group, lowest test row question",
+  "grouping": "conservative perceptual-image graph only; NOT NLI semantic clustering or patient identity",
+  "near_rule": "canonical128 equality OR dHash<=4 OR (pHash<=6 AND aspect ratio within10%)",
+  "official_open_ended_question_eligibility": "pending_separate_protocol; answer-free selection includes all question types",
+  "patient_independence": "not_established",
+  "confirmatory_evaluation_allowed": false,
+  "visual_check": "Six flagged pairs inspected as image-only contact sheet; all chest radiographs, no confirmed pixel copy, patient relation cannot be established; conservative grouping/quarantine retained",
+  "parquet_sha256_matches_locked_official_manifest": true,
+  "parquet_files": {
+    "test-00000-of-00001-e5bc3d208bb4deeb.parquet": {
+      "bytes": 10312735,
+      "sha256": "eb520bdab1116dd4f420120da19049d2315389fa126d031f65ec42e153264ea7"
+    },
+    "train-00000-of-00001-eb8844602202be60.parquet": {
+      "bytes": 24183983,
+      "sha256": "b07c3441467b99060e5ec412ddd05be06f86f01f23bfa3debfbbcab47874a06e"
+    }
+  }
+}

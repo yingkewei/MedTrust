@@ -97,12 +97,16 @@ def experiment_fingerprint(config, *, data_freeze_sha256, active_seed=None, prot
         (here.parents[1]/'docs/M3_1_EXPERIMENT_PROTOCOL.md').read_bytes()).hexdigest()
     if len(protocol_sha256) != 64 or any(c not in '0123456789abcdef' for c in protocol_sha256):
         raise ValueError('Protocol SHA256 required')
-    return canonical_hash({'schema': 'medtrust.m3.1.fingerprint.v2', 'configuration': config,
+    # Hash runtime dependencies, not offline plots/review tools: adding a report
+    # must not silently invalidate a calibrated online policy. V1 is untouched.
+    runtime_files=('__init__.py','v2.py','engine.py','sampler.py','runtime.py','run_gpu.py','calibration.py')
+    return canonical_hash({'schema': 'medtrust.m3.1.fingerprint.v3', 'configuration': config,
                            'data_freeze_sha256': data_freeze_sha256, 'protocol_sha256': protocol_sha256,
                            'active_seed': active_seed,
                            'v1_source': source_fingerprint(),
-                           'v2_source': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                                         for p in sorted(here.glob('*.py'))}})
+                           'research_init': hashlib.sha256((here.parent/'__init__.py').read_bytes()).hexdigest(),
+                           'v2_runtime_source': {name: hashlib.sha256((here/name).read_bytes()).hexdigest()
+                                                 for name in runtime_files}})
 
 
 def weighted_distribution(candidates, partition):
