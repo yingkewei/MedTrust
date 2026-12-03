@@ -1,0 +1,312 @@
+{
+  "schema": "medtrust.m5.1.runtime_source_comparison.v1",
+  "base_commit": "8f9ef5bf9fe92772e0a644d74422ea21bf28502b",
+  "actual_online_source_zip_sha256": "cedcbbd7f32937e11dbb154d27189490ddd2378bb69982765bf7f37694db7b2f",
+  "frozen_source_manifest_sha256": "1797cb8f4f2dc97abbbdb9db090077df0d8addd4b6bdc955ac7a349df74b0b40",
+  "scope": "All Python files under src, research/m3_1 and research/m5_1 present in actual source-r02; excludes later added files.",
+  "ast_method": "Python ast.dump(include_attributes=False), SHA256 of UTF-8; excludes positions and formatting, not dependencies.",
+  "files": {
+    "research/m3_1/__init__.py": {
+      "frozen_sha256": "e1962079250139935cf65f671d759441f6bfe82eeb3d4c15037aa329c8f1d187",
+      "current_sha256": "e1962079250139935cf65f671d759441f6bfe82eeb3d4c15037aa329c8f1d187",
+      "byte_identical": true
+    },
+    "research/m3_1/analyze.py": {
+      "frozen_sha256": "07394d14f8edd88138abfb607ae8cdb2e29f28960f9c0fd595472ff687b5019a",
+      "current_sha256": "07394d14f8edd88138abfb607ae8cdb2e29f28960f9c0fd595472ff687b5019a",
+      "byte_identical": true
+    },
+    "research/m3_1/audit_official.py": {
+      "frozen_sha256": "cca1cbf29f9eee5bc0c076c3a5f91df45fbc1455aa36e8014e2f709cbdaa2d90",
+      "current_sha256": "cca1cbf29f9eee5bc0c076c3a5f91df45fbc1455aa36e8014e2f709cbdaa2d90",
+      "byte_identical": true
+    },
+    "research/m3_1/calibration.py": {
+      "frozen_sha256": "9347be1b31d2c27a0b5545bdf55a1aabd626bf380de0b809a0500df920386b5a",
+      "current_sha256": "9347be1b31d2c27a0b5545bdf55a1aabd626bf380de0b809a0500df920386b5a",
+      "byte_identical": true
+    },
+    "research/m3_1/completed_replay.py": {
+      "frozen_sha256": "364b9d7fcb6743adb147f1a6bff463ebd9cf81fb1d77d487a490e8f7264bea6b",
+      "current_sha256": "364b9d7fcb6743adb147f1a6bff463ebd9cf81fb1d77d487a490e8f7264bea6b",
+      "byte_identical": true
+    },
+    "research/m3_1/engine.py": {
+      "frozen_sha256": "be38f84b9e96c92b1a966b1066cc86f2125fe7dcf5ca015bbc40d47b59cbf609",
+      "current_sha256": "be38f84b9e96c92b1a966b1066cc86f2125fe7dcf5ca015bbc40d47b59cbf609",
+      "byte_identical": true
+    },
+    "research/m3_1/green_reuse.py": {
+      "frozen_sha256": "dfdcd49ab8cd726432f4d7155ab82a454abb4d9c8d479902bbd10c62c7990fe1",
+      "current_sha256": "dfdcd49ab8cd726432f4d7155ab82a454abb4d9c8d479902bbd10c62c7990fe1",
+      "byte_identical": true
+    },
+    "research/m3_1/plan.py": {
+      "frozen_sha256": "5589ba8ce063a0ac26f07d28af98df8d2ed37b4176e76186421827db253d9112",
+      "current_sha256": "5589ba8ce063a0ac26f07d28af98df8d2ed37b4176e76186421827db253d9112",
+      "byte_identical": true
+    },
+    "research/m3_1/plot_cost.py": {
+      "frozen_sha256": "44210639a31eb9461dbafed3e52a11e10ac8f624773b27e65bc7729c64e2cb7a",
+      "current_sha256": "44210639a31eb9461dbafed3e52a11e10ac8f624773b27e65bc7729c64e2cb7a",
+      "byte_identical": true
+    },
+    "research/m3_1/plot_study.py": {
+      "frozen_sha256": "984484f37424baa7c079dab9fc1b867c84d5b1000bdfc16db0a74d68624a0806",
+      "current_sha256": "984484f37424baa7c079dab9fc1b867c84d5b1000bdfc16db0a74d68624a0806",
+      "byte_identical": true
+    },
+    "research/m3_1/probe_overhead.py": {
+      "frozen_sha256": "6a8d69fad05781cd4732fd0697b8e4b7ab257d9a01aff0be1d0b32563ebb02e3",
+      "current_sha256": "6a8d69fad05781cd4732fd0697b8e4b7ab257d9a01aff0be1d0b32563ebb02e3",
+      "byte_identical": true
+    },
+    "research/m3_1/report_study.py": {
+      "frozen_sha256": "30239feed5e054becb3a8466f22d9baab68dc1cc3bf460a946786a538ba1f816",
+      "current_sha256": "30239feed5e054becb3a8466f22d9baab68dc1cc3bf460a946786a538ba1f816",
+      "byte_identical": true
+    },
+    "research/m3_1/review.py": {
+      "frozen_sha256": "4f149022021c0cec5cbdc06afbf159b667ab1b2d6f327c302bb4bae4d65d7ab5",
+      "current_sha256": "4f149022021c0cec5cbdc06afbf159b667ab1b2d6f327c302bb4bae4d65d7ab5",
+      "byte_identical": true
+    },
+    "research/m3_1/run_gpu.py": {
+      "frozen_sha256": "385076fe5e18cbe02c74bc56889c937f3582aa5930e96d524ec14027df151c95",
+      "current_sha256": "385076fe5e18cbe02c74bc56889c937f3582aa5930e96d524ec14027df151c95",
+      "byte_identical": true
+    },
+    "research/m3_1/runtime.py": {
+      "frozen_sha256": "5e493760e6439466c0c285afb8fa4c6aeae3166397cbe9f80aa73afb3f9c5a70",
+      "current_sha256": "5e493760e6439466c0c285afb8fa4c6aeae3166397cbe9f80aa73afb3f9c5a70",
+      "byte_identical": true
+    },
+    "research/m3_1/sampler.py": {
+      "frozen_sha256": "b6b14d074dbb57872e90d68fea52a221af7b322b5e3d9dacfbf1377d719d6e05",
+      "current_sha256": "b6b14d074dbb57872e90d68fea52a221af7b322b5e3d9dacfbf1377d719d6e05",
+      "byte_identical": true
+    },
+    "research/m3_1/study.py": {
+      "frozen_sha256": "558ac2afe7feeed0f0ba2607aaf06d6f9291695e904be6fab5bdf0b9bfb12a31",
+      "current_sha256": "558ac2afe7feeed0f0ba2607aaf06d6f9291695e904be6fab5bdf0b9bfb12a31",
+      "byte_identical": true
+    },
+    "research/m3_1/supplement.py": {
+      "frozen_sha256": "d5f78bc0e254155b2f2c4ac490c93dcf30c309b37a5961e0771dd493b849146d",
+      "current_sha256": "d5f78bc0e254155b2f2c4ac490c93dcf30c309b37a5961e0771dd493b849146d",
+      "byte_identical": true
+    },
+    "research/m3_1/v2.py": {
+      "frozen_sha256": "5fc208e649bd4ab2cc8a62534849884cb270cf95d35cda1356b1728c6ae541d3",
+      "current_sha256": "5fc208e649bd4ab2cc8a62534849884cb270cf95d35cda1356b1728c6ae541d3",
+      "byte_identical": true
+    },
+    "research/m3_1/verify_online.py": {
+      "frozen_sha256": "659704d6b07b91ed0255b9011995c8a05ddf7570c337e69cffea89943b45bdf8",
+      "current_sha256": "659704d6b07b91ed0255b9011995c8a05ddf7570c337e69cffea89943b45bdf8",
+      "byte_identical": true
+    },
+    "research/m3_1/verify_pilot.py": {
+      "frozen_sha256": "58e0c9e42bad204aa9d3d88711cb8185d08eb6ffaf23da62872b24a1848a8e68",
+      "current_sha256": "58e0c9e42bad204aa9d3d88711cb8185d08eb6ffaf23da62872b24a1848a8e68",
+      "byte_identical": true
+    },
+    "research/m5_1/__init__.py": {
+      "frozen_sha256": "251086989613beca719f330fe92d449bc684895c880d8adac059155d7a506ca1",
+      "current_sha256": "251086989613beca719f330fe92d449bc684895c880d8adac059155d7a506ca1",
+      "byte_identical": true
+    },
+    "research/m5_1/audit.py": {
+      "frozen_sha256": "08e1ac4a08c38f2caae1ea22ea5984e6b370eebf691164d2ad6a41667dacb57f",
+      "current_sha256": "929085113f5669c28b03e3834fcdc733766a83638b7467774d2d6750abda7362",
+      "byte_identical": false
+    },
+    "research/m5_1/online.py": {
+      "frozen_sha256": "03efbf7a1cff3136675a3864226999e15d1a81274c2cabc7201aa2fa396c73d9",
+      "current_sha256": "03efbf7a1cff3136675a3864226999e15d1a81274c2cabc7201aa2fa396c73d9",
+      "byte_identical": true
+    },
+    "research/m5_1/replay.py": {
+      "frozen_sha256": "958dce7ae1dd4ae0ae67471603e17cde06e5ee98b13876bd04564697cff5febe",
+      "current_sha256": "2a98b39cd3cc07409bb82b03d138c1bb76318bfcfe0a5c98dd1754811aeb9525",
+      "byte_identical": false
+    },
+    "research/m5_1/routing.py": {
+      "frozen_sha256": "0bfc851ad25cb8a2fdf22d5e9f3d260b144982b2d51d1c9c9b7334806446dd9f",
+      "current_sha256": "43600feca32176e6c980253488113a1a7ddc4ec12dfc6aff557c82e3ba951384",
+      "byte_identical": false
+    },
+    "research/m5_1/run_gpu.py": {
+      "frozen_sha256": "063b3471a7464d777bc937d2cf35a56d0e7c2c76c58164f8576ec27a5dd19783",
+      "current_sha256": "063b3471a7464d777bc937d2cf35a56d0e7c2c76c58164f8576ec27a5dd19783",
+      "byte_identical": true
+    },
+    "research/m5_1/verify.py": {
+      "frozen_sha256": "4f3281e9b89af169ad711e22c277a25b8b4a7afb0f1fbd714eca9f3c63c3fe88",
+      "current_sha256": "4f3281e9b89af169ad711e22c277a25b8b4a7afb0f1fbd714eca9f3c63c3fe88",
+      "byte_identical": true
+    },
+    "src/medtrust/__init__.py": {
+      "frozen_sha256": "83bc9fd6a3dd52ddfa0e96907ccd5c141d9a0a60b96ff75bf2046e4dd4486bfd",
+      "current_sha256": "83bc9fd6a3dd52ddfa0e96907ccd5c141d9a0a60b96ff75bf2046e4dd4486bfd",
+      "byte_identical": true
+    },
+    "src/medtrust/data/__init__.py": {
+      "frozen_sha256": "6ce95e331b3afab7c943174066e497d8617e1c861976c82962de002e00231ed6",
+      "current_sha256": "6ce95e331b3afab7c943174066e497d8617e1c861976c82962de002e00231ed6",
+      "byte_identical": true
+    },
+    "src/medtrust/data/development.py": {
+      "frozen_sha256": "a64ee2bf529838505c19f7b74865737b674f65120fc25e503251ed3e2c9d8acb",
+      "current_sha256": "a64ee2bf529838505c19f7b74865737b674f65120fc25e503251ed3e2c9d8acb",
+      "byte_identical": true
+    },
+    "src/medtrust/data/partitions.py": {
+      "frozen_sha256": "0c45c0ad142b192dbf141adad3902cb5d7c136e691d8d13856f1b03a7478519c",
+      "current_sha256": "0c45c0ad142b192dbf141adad3902cb5d7c136e691d8d13856f1b03a7478519c",
+      "byte_identical": true
+    },
+    "src/medtrust/environment.py": {
+      "frozen_sha256": "2af118ddb4dc9cb7e624cec59f2a2f3c71f8306c427cab879b61c2ee46480c44",
+      "current_sha256": "2af118ddb4dc9cb7e624cec59f2a2f3c71f8306c427cab879b61c2ee46480c44",
+      "byte_identical": true
+    },
+    "src/medtrust/models/__init__.py": {
+      "frozen_sha256": "ab059000954aee0568b7466a3a7451b206616a67a5d5f92203104031aef93ab2",
+      "current_sha256": "ab059000954aee0568b7466a3a7451b206616a67a5d5f92203104031aef93ab2",
+      "byte_identical": true
+    },
+    "src/medtrust/models/artifacts.py": {
+      "frozen_sha256": "d98a8bd7329eb74ed5ea7521c8815eaec9b887bdc0822740e49cb0633143f8ce",
+      "current_sha256": "d98a8bd7329eb74ed5ea7521c8815eaec9b887bdc0822740e49cb0633143f8ce",
+      "byte_identical": true
+    },
+    "src/medtrust/models/base.py": {
+      "frozen_sha256": "cd73f29ffc4cf40d89e5dee42f77857413b69afd6ef2d1d54379f4138f63243b",
+      "current_sha256": "cd73f29ffc4cf40d89e5dee42f77857413b69afd6ef2d1d54379f4138f63243b",
+      "byte_identical": true
+    },
+    "src/medtrust/models/medgemma.py": {
+      "frozen_sha256": "6346992d99a1a54cff68761bffaa8f9b81e99c42eff095df225ad1fc97c26688",
+      "current_sha256": "6346992d99a1a54cff68761bffaa8f9b81e99c42eff095df225ad1fc97c26688",
+      "byte_identical": true
+    },
+    "src/medtrust/models/nli.py": {
+      "frozen_sha256": "ecba016a0494025cd8f0fb08301bdf61652bd7d245a5e66a22ab4d8bd71bbab6",
+      "current_sha256": "ecba016a0494025cd8f0fb08301bdf61652bd7d245a5e66a22ab4d8bd71bbab6",
+      "byte_identical": true
+    },
+    "src/medtrust/models/progressive.py": {
+      "frozen_sha256": "4bb55185ae619cf6d00997bfa7c8dacce602d021fa3c51ee3b06194e4e6edf29",
+      "current_sha256": "4bb55185ae619cf6d00997bfa7c8dacce602d021fa3c51ee3b06194e4e6edf29",
+      "byte_identical": true
+    },
+    "src/medtrust/models/sampling.py": {
+      "frozen_sha256": "22ea26dd096e44ef7192ab89a3f44f31c2168350f17dadfaae7b951b2a7f932f",
+      "current_sha256": "22ea26dd096e44ef7192ab89a3f44f31c2168350f17dadfaae7b951b2a7f932f",
+      "byte_identical": true
+    },
+    "src/medtrust/provenance.py": {
+      "frozen_sha256": "e02ed07a94b3d4b7470d69812785ad1966bce5c3615a9b0b1c37438711e433e8",
+      "current_sha256": "e02ed07a94b3d4b7470d69812785ad1966bce5c3615a9b0b1c37438711e433e8",
+      "byte_identical": true
+    },
+    "src/medtrust/randomness.py": {
+      "frozen_sha256": "6a47b0f922a4bc651318d5f28545e2c274ca4c077de23255b2f0354e7be972d8",
+      "current_sha256": "6a47b0f922a4bc651318d5f28545e2c274ca4c077de23255b2f0354e7be972d8",
+      "byte_identical": true
+    },
+    "src/medtrust/routing/__init__.py": {
+      "frozen_sha256": "3d2083172b0fe12110911bc9a476aab371721278f5a63d6751a8eec8f7730295",
+      "current_sha256": "3d2083172b0fe12110911bc9a476aab371721278f5a63d6751a8eec8f7730295",
+      "byte_identical": true
+    },
+    "src/medtrust/routing/cache.py": {
+      "frozen_sha256": "1b3662fd12b1691e7345e896fc5dfdd7aa3eafabede5001e78ed3a54e5587a46",
+      "current_sha256": "1b3662fd12b1691e7345e896fc5dfdd7aa3eafabede5001e78ed3a54e5587a46",
+      "byte_identical": true
+    },
+    "src/medtrust/routing/calibration.py": {
+      "frozen_sha256": "4aca9ba1d5323afff9ad7e1ef09a1c7f1774251d2482951021548110e7c2aedc",
+      "current_sha256": "4aca9ba1d5323afff9ad7e1ef09a1c7f1774251d2482951021548110e7c2aedc",
+      "byte_identical": true
+    },
+    "src/medtrust/routing/evaluation.py": {
+      "frozen_sha256": "6a7b962ce82414fc5e51e3a3e89cf5ff69077e1f50cac44892cfaefb40270256",
+      "current_sha256": "6a7b962ce82414fc5e51e3a3e89cf5ff69077e1f50cac44892cfaefb40270256",
+      "byte_identical": true
+    },
+    "src/medtrust/routing/experiment.py": {
+      "frozen_sha256": "8d16a7f247d6205af990e27cc17c636811778ef6cb11ce789ab887b3cccbe904",
+      "current_sha256": "8d16a7f247d6205af990e27cc17c636811778ef6cb11ce789ab887b3cccbe904",
+      "byte_identical": true
+    },
+    "src/medtrust/routing/ledger.py": {
+      "frozen_sha256": "c99f1b179dabb07947a66a6b858710159e46f771613bbc4c05640c2f36bdf1ff",
+      "current_sha256": "c99f1b179dabb07947a66a6b858710159e46f771613bbc4c05640c2f36bdf1ff",
+      "byte_identical": true
+    },
+    "src/medtrust/routing/scoring.py": {
+      "frozen_sha256": "93e9a5ad5423e158b136d6448b64558b15d020cd1ef2e2dd9e5d28c8dec14919",
+      "current_sha256": "93e9a5ad5423e158b136d6448b64558b15d020cd1ef2e2dd9e5d28c8dec14919",
+      "byte_identical": true
+    },
+    "src/medtrust/runtime_paths.py": {
+      "frozen_sha256": "f4bc5acb388c6eb9a502a456f3f34e4504d997eb71766cac9decadc4b69e7643",
+      "current_sha256": "f4bc5acb388c6eb9a502a456f3f34e4504d997eb71766cac9decadc4b69e7643",
+      "byte_identical": true
+    },
+    "src/medtrust/schemas.py": {
+      "frozen_sha256": "025be404b94e9c51ad39f341e6fd2d0c7977cf272a943d272a59c0aab5b0f43f",
+      "current_sha256": "025be404b94e9c51ad39f341e6fd2d0c7977cf272a943d272a59c0aab5b0f43f",
+      "byte_identical": true
+    },
+    "src/medtrust/scoring/__init__.py": {
+      "frozen_sha256": "bdae7ae1ec0bd6782810d1ef4d61d691108985014e40f5cc732e6e3a9ded0acc",
+      "current_sha256": "bdae7ae1ec0bd6782810d1ef4d61d691108985014e40f5cc732e6e3a9ded0acc",
+      "byte_identical": true
+    },
+    "src/medtrust/scoring/fixed.py": {
+      "frozen_sha256": "044e230e37bf0925a4ac87d8fb5a155a81975b68086592f6fcf870909f887e6b",
+      "current_sha256": "044e230e37bf0925a4ac87d8fb5a155a81975b68086592f6fcf870909f887e6b",
+      "byte_identical": true
+    },
+    "src/medtrust/upstream/__init__.py": {
+      "frozen_sha256": "6a0573b7e406aeb3f39767cd324763c424d0aa037ec9086e4e21754ed6c948bc",
+      "current_sha256": "6a0573b7e406aeb3f39767cd324763c424d0aa037ec9086e4e21754ed6c948bc",
+      "byte_identical": true
+    },
+    "src/medtrust/upstream/vase.py": {
+      "frozen_sha256": "adc1977353af5ca3e75bb9e08c67c49a88ff698cdf073336ecc27b7b318b1dc2",
+      "current_sha256": "adc1977353af5ca3e75bb9e08c67c49a88ff698cdf073336ecc27b7b318b1dc2",
+      "byte_identical": true
+    }
+  },
+  "functions": {
+    "research/m5_1/routing.py:BudgetRule.stop": {
+      "frozen_ast_sha256": "8034e2b2e6282a87b7e67b4f771fa5bbe0e39fdb70dda758da1fa5026b884c04",
+      "current_ast_sha256": "8034e2b2e6282a87b7e67b4f771fa5bbe0e39fdb70dda758da1fa5026b884c04",
+      "ast_identical": true
+    },
+    "research/m5_1/replay.py:score_subset": {
+      "frozen_ast_sha256": "b861ea328e903861fd2be87ac3f36e13d165e2463a3730504e32d2b2ed697341",
+      "current_ast_sha256": "b861ea328e903861fd2be87ac3f36e13d165e2463a3730504e32d2b2ed697341",
+      "ast_identical": true
+    }
+  },
+  "later_m5_1_python_files": [
+    "research/m5_1/evaluate_gpu.py",
+    "research/m5_1/freeze.py",
+    "research/m5_1/plot.py",
+    "research/m5_1/plot_distributions.py",
+    "research/m5_1/plot_gpu.py",
+    "research/m5_1/report_gpu.py",
+    "research/m5_1/report_offline.py",
+    "research/m5_1/uncertainty.py"
+  ],
+  "limitations": [
+    "Hashes were compared by the publisher to a private archive; not an independent execution or raw-data reproduction.",
+    "Byte/AST matches do not alone prove package, hardware, imported dependency or input equivalence.",
+    "The complete publication commit was not rerun through the original GPU matrix. Later files include reporting and analysis."
+  ]
+}

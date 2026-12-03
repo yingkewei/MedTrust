@@ -2,7 +2,11 @@
 
 **基于多模态大模型与视觉证据校验的医学影像问答研究系统**
 
-当前路线（2026-12-03，起点f831bf0）：用户认可M3工程结项，进入M4 Gradio系统开发并推进独立确认性实验；不宣称RA-VASE V2已获得独立可靠性收益。本轮已获用户授权发布M4成果，GPU服务默认在演示结束后释放。
+当前进度（2026-12-03，M5.1起点8f9ef5b）：低预算敏感性与Lite真实研究已完成，按用户后续授权发布源码、聚合结果、六张科研图与独立审阅材料。验证30图、seed42下，Lite候选少29.09%，但相对原F11核心均值仅少7.07%（配对95%区间[-4.24%,16.93%]），未达20%延迟目标。匹配2+3固定11对照下约30.23%的收益单独保留；风险非劣效与医学可靠性未证明。暂停扩大动态路线，F9仅保留为后续独立确认候选，既有产品默认不改。
+
+GPT/代码审阅从[M5.1审阅索引](docs/M5_1_REVIEW_INDEX.md)和[可直接复制的分析请求](docs/M5_1_GPT_REVIEW_PROMPT.md)开始；另见[独立结论](docs/M5_1_FINAL_CONCLUSION.md)、[真实GPU结果](docs/M5_1_GPU_RESULTS.md)与[协议](docs/M5_1_EXPERIMENT_PROTOCOL.md)。本次发布不代表外部GPT已经完成审查。公开聚合信息不含原始医学图像、逐例问答、Token或私有连接信息，不能据此独立重算全部原始结果。
+
+M4阶段路线（2026-12-03，起点f831bf0，历史记录）：用户认可M3工程结项，进入M4 Gradio系统开发并推进独立确认性实验；不宣称RA-VASE V2已获得独立可靠性收益。本轮已获用户授权发布M4成果，GPU服务默认在演示结束后释放。
 
 保留MedGemma-4B-IT BF16、SE/VASE/RadFlag、Stream与NLI缓存。快速F11C、默认完整研究基线F21C、实验动态D2NC、探针D2C仅消融；不设计V3/V4，不训练/量化/RAG/Agent。真实Gradio/Firefox问答、拒答、导出、同图重用及异常/并发测试通过；官方test117个保守图像组、seed42的585次在线运行和117次GREEN已完成。D2NC请求耗时比F21C少约10%，但校准AUROC较低；所有接受阈值仍None、实际覆盖0，不宣称可靠性收益。见[独立结果与图表](docs/M4_CONFIRMATORY_RESULTS.md)、[实施状态](docs/IMPLEMENTATION_STATUS.md)、[用户指南](docs/M4_USER_GUIDE.md)与[冻结协议](docs/M4_CONFIRMATORY_PROTOCOL.md)。
 

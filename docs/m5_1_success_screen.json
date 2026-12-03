@@ -1,0 +1,17 @@
+{
+  "exploratory_point_estimate_screen": {
+    "candidate_target": true,
+    "latency_target": false,
+    "auroc_screen": true,
+    "ap_screen": true,
+    "aurc_screen": true
+  },
+  "not_statistical_noninferiority": true,
+  "new_independent_confirmation": false,
+  "validation_delta": {
+    "auroc": 0.03240740740740744,
+    "auprc_average_precision": 0.07895725943971565,
+    "aurc_tie_expected": -0.024760925702077996
+  },
+  "actual_UI_integration": false
+}

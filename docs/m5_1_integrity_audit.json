@@ -1,0 +1,45 @@
+{
+  "schema": "medtrust.m5.1.audit.v1",
+  "source_commit": "8f9ef5bf9fe92772e0a644d74422ea21bf28502b",
+  "historical_source_fingerprint": "2cd0f7e52a3c08641fff4f61d0e77f50ba9bd08002bf4d74b695340c5915f311",
+  "historical_tracked_files": 197,
+  "changed_tracked_files": [
+    "docs/07_ROADMAP.md",
+    "docs/IMPLEMENTATION_STATUS.md"
+  ],
+  "disallowed_changes": [],
+  "evidence": {
+    "m31": {
+      "files": 433,
+      "mismatches": []
+    },
+    "m4:evidence-file-manifest.json": {
+      "files": 743,
+      "mismatches": []
+    }
+  },
+  "real_runs": 150,
+  "real_candidates": 3150,
+  "independent_images": 50,
+  "seeds": [
+    42,
+    20261201,
+    20261202
+  ],
+  "cohort_sizes": {
+    "development": {
+      "42": 20,
+      "20261201": 20,
+      "20261202": 20
+    },
+    "validation": {
+      "42": 30,
+      "20261201": 30,
+      "20261202": 30
+    }
+  },
+  "labels_joined": 150,
+  "official117_used_for_search": false,
+  "internal40_used_for_search": false,
+  "status": "passed"
+}
