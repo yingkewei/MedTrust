@@ -1,16 +1,14 @@
 # MedTrust
 
-**基于多模态大模型与视觉证据校验的可信医学影像智能分析系统**
+**基于多模态大模型与视觉证据校验的医学影像问答研究系统**
 
-Trustworthy Medical Image Analysis System Based on Multimodal Large Language Models and Visual Evidence Verification
+当前路线（2026-12-03，起点f831bf0）：用户认可M3工程结项，进入M4 Gradio系统开发并推进独立确认性实验；不宣称RA-VASE V2已获得独立可靠性收益。本轮已获用户授权发布M4成果，GPU服务默认在演示结束后释放。
 
-> 项目状态（2026-12-02）：M0、M1、M2已验收，用户最新审查提交为4180ffd。M3.1续轮已完成真实GPU集成和开发/验证研究，**独立算法收益尚未验收，不进入M4**。本次公开发布已获用户授权。固定MedGemma-4B-IT以BF16运行，模型/数据版本不变，详见[实施状态](docs/IMPLEMENTATION_STATUS.md)。
->
-> M2真实开发基线已通过，见[M2报告](docs/M2_GPU_RESULTS.md)。M3本轮已完成源码完整性修复、20/30/40数据冻结、30例独立校准及40例六条件真实内部实验，见[M3完整报告](docs/M3_FAIR_RESULTS.md)。当前校准规则未获得接受阈值，动态条件均运行完整预算；缓存减少NLI调用，整体时延收益较小，batch5固定基线更快。未证实动态预算或医学可靠性改善。M3首轮实现与内部评估完成，算法优化未结项；UI未实施。
->
-> 仅用于科研、教学和公开基准评测；不用于临床诊断、治疗决策或真实患者管理。不要上传真实患者数据。
+保留MedGemma-4B-IT BF16、SE/VASE/RadFlag、Stream与NLI缓存。快速F11C、默认完整研究基线F21C、实验动态D2NC、探针D2C仅消融；不设计V3/V4，不训练/量化/RAG/Agent。真实Gradio/Firefox问答、拒答、导出、同图重用及异常/并发测试通过；官方test117个保守图像组、seed42的585次在线运行和117次GREEN已完成。D2NC请求耗时比F21C少约10%，但校准AUROC较低；所有接受阈值仍None、实际覆盖0，不宣称可靠性收益。见[独立结果与图表](docs/M4_CONFIRMATORY_RESULTS.md)、[实施状态](docs/IMPLEMENTATION_STATUS.md)、[用户指南](docs/M4_USER_GUIDE.md)与[冻结协议](docs/M4_CONFIRMATORY_PROTOCOL.md)。
 
-M3.1续轮：42例次工程pilot、150组三seed真实候选采集、120例次在线对比、2条真实校准加载smoke全部通过；本地70项CPU通过，433文件完整证据备份SHA通过。30图seed42上固定21平均16.471秒、探针动态15.327秒、无探针动态13.695秒、固定11为8.422秒；停止不等于接受，所有校准阈值仍None。其他seed存在较大风险漂移，不能把本轮时延下降称为已验证的可靠性收益。见[本轮真实结果](docs/M3_1_RESULTS.md)、[三seed分析](docs/M3_1_DEV_VALIDATION_RESULTS.md)及[审阅入口](docs/M3_1_REVIEW_INDEX.md)。原M2/M3 V1结果保留；官方test仅图像审计、未确认性推理，人工核对0/12。
+M2、M3 V1、M3.1真实记录与负面结论保留：[M3.1结果](docs/M3_1_RESULTS.md)。研究模式的未经可靠性验证候选不等于可信诊断；严格模式的None阈值应拒答。仅用于获许可、去标识科研教学资料，不接收真实患者数据，不用于临床决策。
+
+界面查看和录制见[演示步骤与7分钟讲解顺序](docs/M4_DEMO_GUIDE.md)。只启动前端可看页面和已有图表，不加载GPU；真实问答再启动后端，录完停止释放显存。
 
 ## 项目简介
 
@@ -44,6 +42,11 @@ MedTrust 以 MedGemma-4B-IT 为基础，借鉴 MICCAI 2025 的 Vision-Amplified 
 | [docs/07_ROADMAP.md](docs/07_ROADMAP.md) | 里程碑、开发任务、交付物与检查项 |
 | [docs/08_CODEX_START.md](docs/08_CODEX_START.md) | 可直接提交给 Codex 的首轮任务 |
 | [configs/research_plan.yaml](configs/research_plan.yaml) | 待验证实验配置草案，不是可执行配置承诺 |
+| [docs/M4_USER_GUIDE.md](docs/M4_USER_GUIDE.md) | 独立前端环境、常驻后端、SSH转发、三模式与严格拒答 |
+| [docs/M4_DEMO_GUIDE.md](docs/M4_DEMO_GUIDE.md) | 先看界面不占GPU、真实问答启动、录屏顺序与收尾 |
+| [docs/M4_SYSTEM_VALIDATION.md](docs/M4_SYSTEM_VALIDATION.md) | 真实GPU/API/浏览器验证及已发现的缓存失败与修复 |
+| [docs/M4_CONFIRMATORY_PROTOCOL.md](docs/M4_CONFIRMATORY_PROTOCOL.md) | 117个保守官方test图像组、冻结规则与独立评价边界 |
+| [docs/M4_CONFIRMATORY_RESULTS.md](docs/M4_CONFIRMATORY_RESULTS.md) | 真实独立结果、风险覆盖曲线、在线成本及结论边界 |
 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | 第三方来源与公开仓库合规要求 |
 
 ## 开发顺序
@@ -52,7 +55,7 @@ MedTrust 以 MedGemma-4B-IT 为基础，借鉴 MICCAI 2025 的 Vision-Amplified 
 
 ## 当前可运行内容
 
-已提供核心契约、真实 MedGemma 适配器、环境诊断、GPU 算子检查和已实际运行的最小医学 VQA smoke 命令，无 UI。核心包导入不需要 torch、不自动下载模型；模型命令需要独立 GPU 环境和已授权校验的固定版本权重。基础 CPU 检查使用 Python 3.10/3.11 独立环境：
+已提供真实MedGemma适配器、VASE/动态内核、环境与GPU检查，以及M4常驻模型服务和独立Gradio前端。新系统运行命令及缓存/拒答规则见[用户指南](docs/M4_USER_GUIDE.md)。核心包导入不需要torch、不自动下载模型；模型命令需要独立GPU环境和已授权校验的固定版本权重。基础CPU检查使用Python3.10/3.11独立环境：
 
 ```bash
 python -m pip install wheel==0.45.1

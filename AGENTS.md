@@ -2,9 +2,11 @@
 
 ## 先读什么
 
-开始任何开发前，按顺序阅读 README.md、docs/01_PROJECT.md、docs/02_UPSTREAM.md、docs/03_ARCHITECTURE.md、docs/04_EXTENSIONS.md、docs/05_EVALUATION.md、docs/06_FEASIBILITY.md、docs/07_ROADMAP.md、docs/08_CODEX_START.md、THIRD_PARTY_NOTICES.md，再核对 docs/IMPLEMENTATION_STATUS.md、docs/UPSTREAM_LOCK.md 和实际代码。M0/M1及M2真实20例开发基线已通过；M2结果见docs/M2_GPU_RESULTS.md。M3已完成20/30/40冻结、独立验证校准及40例六条件真实内部实验，见docs/M3_FAIR_RESULTS.md；三个接受阈值均为None，未证实动态候选节省，不能把全拒答称为可靠性改善。首轮两例技术记录在docs/M3_RESULTS.md，人工医学答案核对及官方test新全量评估未完成。M4及以后未实施，本轮成果未经用户确认不得推送。
+按顺序阅读README.md、docs/01_PROJECT.md至08_CODEX_START.md、THIRD_PARTY_NOTICES.md，再核对IMPLEMENTATION_STATUS.md、UPSTREAM_LOCK.md和实际代码。当前用户已审查f831bf0并认可M3工程结项；独立可靠性收益未宣称。进入M4 Gradio系统与最终确认性实验，遵循docs/M4_CONFIRMATORY_PROTOCOL.md及configs/m4_protocol.json。F11C快速、F21C完整默认研究基线、D2NC主要实验动态、D2C探针消融，不继续V3/V4。保留旧src/M2/M3 V1/M3.1及冻结指纹，产品代码独立置research/m4，不改旧模型/算法版本。本轮真实UI与确认性任务按实际进度验收，不用模拟替代，不因校准None或人工核对未做暂停全部工程；未经后续授权不提交/推送。
 
 ## 工作准则
+
+- 模型常驻是交互/验收运行期间的加载策略，不表示阶段任务完成后继续占卡。任务结束默认停止本项目GPU服务并核验显存释放，除非用户明确要求继续在线；只停止经启动记录、脚本路径和进程所有者核实的本项目进程，不使用泛化进程名批量终止。保留权重、环境和实验结果，记录当前服务状态。
 
 - MVP 是二维单图英文医学 VQA；必须实现真实模型推理、SE/VASE、动态路由、实验及本地 Web UI。用户可以选择分阶段实现，不要一次性引入 RAG/Agent/分割。
 - 上游 VASE 是参考基线而非本项目创新；先获取并记录准确 commit SHA、代码入口、依赖、模型 ID、参数、数据来源、许可，不能根据文档猜测函数名或自行修改公式后称为官方复现。

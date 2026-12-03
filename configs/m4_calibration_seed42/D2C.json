@@ -1,0 +1,92 @@
+{
+  "schema": "medtrust.m3.1.calibration.v3",
+  "source_split": "validation",
+  "frozen": true,
+  "fingerprint": "c4b5a783b2ba85a10fbe65e859825d9983d3dc874dfe98b7c34e1625d8299cff",
+  "validation_manifest_sha256": "665d0012d1845dda81f6d57858d86e03298680a5eeb53fc8c6f7356f25aded51",
+  "calibration_rows_sha256": "e9428e06b40630fae656b7fe5e5c5a1c8f0a0fde9c5ca96fd894460f62f67f21",
+  "labels_sha256": "f62ec74218e6dd64f93732b2dd035dad6d23f19c94e7bae0874d5631a2c8e792",
+  "max_error_proxy": 0.2,
+  "stages": {
+    "11": {
+      "stop_stage": 11,
+      "fingerprint": "c4b5a783b2ba85a10fbe65e859825d9983d3dc874dfe98b7c34e1625d8299cff",
+      "source_split": "validation",
+      "frozen": true,
+      "raw_accept_threshold": null,
+      "risk_knots": [
+        -0.0
+      ],
+      "error_frequencies": [
+        0.5
+      ],
+      "n_validation_images": 6,
+      "n_accepted": 0,
+      "error_upper_bound": 1.0
+    },
+    "21": {
+      "stop_stage": 21,
+      "fingerprint": "c4b5a783b2ba85a10fbe65e859825d9983d3dc874dfe98b7c34e1625d8299cff",
+      "source_split": "validation",
+      "frozen": true,
+      "raw_accept_threshold": null,
+      "risk_knots": [
+        -0.0,
+        0.21758405770963074,
+        0.28254481239876483,
+        0.3465302584450261,
+        0.36769197971602874,
+        0.422127600726362,
+        0.4478908391034036,
+        0.523847720741982,
+        0.5385743374868395,
+        0.865299788782974,
+        1.0973659678016965,
+        1.25887207798489,
+        1.2645966773660593,
+        1.2909231685043243,
+        1.3701892154320612,
+        1.374865372669247,
+        1.3913324163357075,
+        1.581897156293359,
+        1.6499460409994442,
+        1.8615967341023867,
+        1.8778338039330926,
+        2.371123421618494,
+        2.4582199179910202
+      ],
+      "error_frequencies": [
+        0.0,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.375,
+        0.5,
+        0.5,
+        0.9090909090909091,
+        0.9090909090909091,
+        0.9090909090909091,
+        0.9090909090909091,
+        0.9090909090909091,
+        0.9090909090909091,
+        0.9090909090909091,
+        0.9090909090909091,
+        0.9090909090909091,
+        0.9090909090909091,
+        0.9090909090909091,
+        1.0
+      ],
+      "n_validation_images": 24,
+      "n_accepted": 0,
+      "error_upper_bound": 1.0
+    }
+  },
+  "guarantee": "Pointwise Wilson diagnostic after selection; not simultaneous or clinical assurance",
+  "seed": 42,
+  "independent_unit": "image",
+  "test_labels_used": false
+}

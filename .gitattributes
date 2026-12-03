@@ -10,3 +10,7 @@ docs/M3_1*.md text eol=lf
 docs/m3_1_analysis.json text eol=lf
 # Frozen review metadata was hashed with CRLF; preserve its exact original bytes.
 configs/m3_image_review.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Product/confirmation identities and published aggregate validation maps.
+configs/m4*.json text eol=lf
+configs/m4_calibration_seed42/*.json text eol=lf
+docs/M4*.md text eol=lf

@@ -1,0 +1,17 @@
+{
+  "schema": "medtrust.m4.validation_context.v1",
+  "seed": 42,
+  "max_error_proxy": 0.2,
+  "source_src_fingerprint": "2cd0f7e52a3c08641fff4f61d0e77f50ba9bd08002bf4d74b695340c5915f311",
+  "legacy_data_freeze_sha256": "5d4e352956826bf1fb8c33b1e951d9e8efd3e620b4acc542a0d7ba07ebc5d0fc",
+  "validation_manifest_sha256": "665d0012d1845dda81f6d57858d86e03298680a5eeb53fc8c6f7356f25aded51",
+  "files": {
+    "F11C": "b5b2542bfffb3547873279ecd53392dc0b4820e317d149d377ae9f28b73a9ba4",
+    "F21C": "b3ca0eaebfa5e90399f1cd6432dc27d187054c3ccf7a15097a8f4479e3759a8a",
+    "D2NC": "afe5e3b19c7a7729e671189b4586847d1c0e3b3065dc1fd386badbd0f1fbc88c",
+    "D2C": "17d9804bcb508d787e58fe7353b24342ae6a1d01214a0c4ae1b6681342ee31a3"
+  },
+  "independent_unit": "validation image, one seed",
+  "guarantee": "Pointwise Wilson proxy diagnostic only; all cutoffs None; no clinical guarantee",
+  "official_test_labels_used": false
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "medtrust.m4.confirmation.v1",
+  "seed": 42,
+  "methods": ["DIRECT", "F11C", "F21C", "D2NC", "D2C"],
+  "signal_ablation": "SE from F21C original fixed.py score; same run and measured cost, not an extra standalone SE inference",
+  "direct_risk": "no primary risk score; negative mean effective processed token LogProb is a prespecified secondary diagnostic only",
+  "probe_rule": {"js_original": 0.02, "js_perturbed": 0.02, "absolute_risk_delta": 0.0, "support_delta": 0.0, "logprob_delta": 0.1, "max_pair_flip_fraction": 0.0},
+  "simple_rule": {"risk_max": 0.5, "support_min": 0.8, "logprob_min": -1.0},
+  "baseline": "F21C",
+  "fast_mode": "F11C",
+  "experimental_mode": "D2NC",
+  "ablation_mode": "D2C",
+  "max_error_proxy": 0.2,
+  "eligibility": "answer.lower() != yes and answer.lower() != no; exact upstream, without extra strip",
+  "representative": "within each nonquarantined audited group: smallest image RGB hash with an eligible row, then lowest original row",
+  "order": "rotate methods per image; no result-driven reselection",
+  "primary_evaluation": "official test source, one question per conservative image group, no prior91-image overlap",
+  "uncertainty": "2000 image-group paired bootstrap, seed20261202; no patient independence claim",
+  "no_test_tuning": true,
+  "no_new_training_quantization_router": true
+}

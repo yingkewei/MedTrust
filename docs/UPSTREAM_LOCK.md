@@ -115,3 +115,15 @@ V2独立research运行器复用既有MedGemma/官方扰动/Token采分/DeBERTa�
 R01源码ZIP SHA e9b2f3ec30c6b78b7e5b890ddaee7884f98fff0369d4086ed93fbe6f35774ef3；R02 3a60ea18a3740a547a87a6d9a7bc26087a51d6ce3c22761d9c0fdce0887df3c0。R02策略FP3及calibration.v3按实际seed/停止路径重新绑定，不把旧R01校准移用。GREEN精确图像/问题/参考/主回答复用132条，13组唯一新输入真实补评完成全部150标签。
 
 原0.2错误代理目标不改、所有接受阈值None。验证其他seed存在较大满预算风险漂移，当前未证明独立可靠性收益；30图seed42实测成本仅描述研究运行。官方test只做无答案图像审计/候选清单，不作新推理或GREEN；医学人工核对0/12。详见[M3.1结果](M3_1_RESULTS.md)、[三seed研究](M3_1_DEV_VALIDATION_RESULTS.md)及[运行绑定](M3_1_RUNTIME_BINDING.md)。
+
+## M4前端依赖与复用（2026-12-03）
+
+上述模型、精度、VASE commit和已验证推理/评分实现不变。Gradio安装在独立Python3.11环境，不在模型/GREEN环境修改NumPy、Pillow、Transformers或PyTorch。无新增模型下载、训练或量化。
+
+实际选定官方PyPI wheel：Gradio6.33.0，SHA256 `134f4a25013b61561073601007dfebcf8c2a9c9ada1c5051d496c81cae591208`；gradio_client2.7.2，SHA256 `12c9d2d940df28eb8dce58eef61f5e808265ad87bbbca53704d1330aa701e5e2`。52个实际安装artifact均来自验证TLS的`files.pythonhosted.org`；逐文件版本、官方URL与SHA见[m4_ui_dependencies.json](m4_ui_dependencies.json)，可复用安装版本见根目录requirements-m4-ui.lock.txt。这是wheel版本锁定，不冒称核查了浮动Git HEAD。
+
+已阅读安装版Blocks.preprocess_data、Image.preprocess、HTML参数及事件API。M4复用Gradio原文件校验和临时缓存，不绕开预处理；立即unlink导致同图二次分析失败，已用原delete_cache机制修复并在真实Firefox验证。UI API采用该版api_visibility；模型端保持整请求锁，不把批量实验CLI当多用户服务。详细真实检查与失败保留见[M4系统验证](M4_SYSTEM_VALIDATION.md)。
+
+确认性开放式资格沿固定VASE的精确yes/no规则，单图单问117保守组，模型/策略/seed/映射在测试推理与GREEN前锁定。交互产品单独发布聚合校准artifact，原backend.py及research/m3_1/不覆盖；停止计算与答案接受仍分开。正式结果以完成后的M4报告为准，历史段落的“当前”只描述对应日期。
+
+M4真实585次在线请求、117次GREEN已完成，7965候选比较LP最大差0、fixed.py最大差3.57628e-7。额外公开原冻结、仅旧验证30拟合的SE映射configs/m4_se_validation_map.json，SHA256 `25d26e252340435cb5922969e8c04d372cbacc116ff6a61f8b3e81f7b804b713`；没有利用新测试标签重拟合。D2NC墙钟减少9.96%，校准排序未全面改善，接受阈值全部None；完整结果见[M4确认性结果](M4_CONFIRMATORY_RESULTS.md)。

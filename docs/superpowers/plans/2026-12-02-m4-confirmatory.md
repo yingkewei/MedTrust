@@ -1,0 +1,25 @@
+# MedTrust M4 and confirmatory evaluation implementation plan
+
+> Execution: inline in this session under the user's explicit instruction to continue all executable work. No commit/push until later authorization. M3 engineering closes; independent reliability benefit is not claimed. Historical src/M3.1 and frozen protocol remain unchanged.
+
+**Goal:** Deliver a real localhost Gradio research system and complete at least seed42 independent image-group confirmation with frozen policies and honest proxy-risk limits.
+
+**Architecture:** Versioned `research/m4` contains a resident inference service and an independent Gradio frontend. The backend stays in the validated model environment, serializes complete requests including hooks/CUDA, and accepts only in-memory images/questions. The frontend uses a separate Python3.11 environment and loopback HTTP; experiment inference shares the same backend, while references/GREEN stay in a separate offline process.
+
+**Tech Stack:** Locked MedGemma BF16, DeBERTa FP32, VASE/Stream/cache, isolated existing GREEN FP16, a separately pinned official-PyPI Gradio installation. Approved storage roots only.
+
+## Tasks and files
+
+- [x] Inspect current packages, GPU UUID/free memory/utilization, storage, locked model manifests and official VASE yes/no filter. Preserve original source/result SHA inventory. Read official Gradio source/API, record selected version and dependency hashes.
+- [x] Add `research/m4/{__init__,contracts,backend,frontend}.py`: validate decoded PNG/JPEG, question/mode/seed, memory/size limits; retain resident models, serialize all inference, reuse V2 chunks/kernel/fixed scorer; expose only loopback JSON HTTP. Strict presentation removes candidate answers from final conclusion and exported strict responses when calibration is absent/None. Research presentation explicitly says unverified.
+- [x] Add `research/m4/freeze.py`: follow audited conservative image groups, apply exact upstream `answer.lower() not in ('yes','no')`, choose smallest eligible image hash then lowest test row; save reference-free online manifest and separate references. Reject leakage to previous91 images/groups and hash all inputs/exclusions.
+- [x] Add `configs/m4_protocol.json`, `docs/M4_CONFIRMATORY_PROTOCOL.md`, `research/m4/confirm.py`: freeze source/config/model/seed42, four policies and existing seed42 validation maps before model/GREEN test evaluation. DIRECT generates primary only; SE is the fixed21 original SE signal ablation sharing measured cost. Evaluate F11C/F21C/D2NC/D2C online in rotating order; do not label replay as timing. Persist failures/actual tokens/LP/calls/peaks; no automatic change of rules.
+- [x] Add `research/m4/evaluate.py`: delegate GREEN to existing isolated scorer; raw per-budget, calibrated risk, actual decisions separated; report AUROC, AP, upstream AUG, expected-tie and deterministic AURC/RCC, coverage/accepted error N/A if0, real latency/calls/peaks and paired uncertainty. DIRECT no-risk metrics N/A; optional token-confidence diagnostic is clearly secondary and prespecified. Fit SE validation mapping only, never on official test.
+- [x] Add `tests/test_m4.py`: malformed inputs, finite/unavailable risk, strict output/export redaction, lock/concurrency recovery, request field allowlist and manifest/reference separation. Synthetic tests labeled as such. Run `python -m unittest discover -s tests -v` plus real server probes.
+- [x] Real backend/UI tests: start resident model once, Gradio client submits legal development image, run three analysis modes plus strict refusal, export JSON, empty/bad image/question/mode and busy/error paths. Check actual browser layout and model outputs. Capture private logs/screenshots; no raw medical data published.
+- [x] Confirmatory run: frozen reference-free test manifest, seed42 complete matrix with shared plan/perturbations; main models serialized, then release model GPUs for offline GREEN as needed. Record all actual completed scope/failures, preserve limits rather than lower20% target.
+- [x] Update README/ROADMAP/IMPLEMENTATION_STATUS, add `docs/M4_USER_GUIDE.md` and measured result summaries. Preserve human packet0/12 until real review. Back up artifacts with SHA; no automatic GitHub publication or M5 expansion.
+
+Expected checks: CPU suite passes; `/health` reports locked resident runtime; real `/analyze` returns `simulated=false`; strict None-threshold output contains no final/candidate answer; manifest excludes reference fields; confirmation freeze predates GREEN labels; public staged scope contains no weights/images/raw answers/credentials. Independent patient identity remains unknown.
+
+Completed 2026-12-03: 585/585 real online requests, 117 GREEN calls, 7965 candidate comparisons; final UI source-r08 passed real browser and six-figure loading. Local81 passed; clean server81 includes77 passed/4 explicit skips. All cutoffs remain None; human0/12 and patient independence remain unresolved. Publication authorized by the user on 2026-12-03; include the demo guide and record resource release.
