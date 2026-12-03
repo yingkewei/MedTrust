@@ -39,3 +39,7 @@ build/
 dist/
 .tmp/
 configs/deployment.local.env
+/.ssh/
+/secrets/
+/configs/*.local.env
+/configs/*.local.json
